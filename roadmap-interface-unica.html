@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap de Desenvolvimento — Interface Única de Vendas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --red: #E31B23;
+  --red-light: #fef2f2;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --green-bg: #dcfce7;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --blue-bg: #dbeafe;
+  --yellow: #ca8a04;
+  --yellow-light: #fefce8;
+  --yellow-bg: #fef9c3;
+  --orange: #ea580c;
+  --orange-light: #fff7ed;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --bg: #f8f9fa;
+  --white: #fff;
+  --text: #1a1a1a;
+  --text-secondary: #4a5568;
+  --text-muted: #9ca3af;
+  --border: #e5e7eb;
+  --border-light: #f3f4f6;
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); font-size:14px; line-height:1.6; }
+
+/* Header */
+.hero {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color:#fff; padding:48px 40px 40px; position:relative; overflow:hidden;
+}
+.hero::after {
+  content:''; position:absolute; top:0; right:0; width:300px; height:100%;
+  background:linear-gradient(135deg, transparent 50%, rgba(227,27,35,0.15) 100%);
+}
+.hero-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; background:rgba(227,27,35,0.2); border-radius:20px; font-size:11px; font-weight:600; color:#ff6b6b; margin-bottom:16px; }
+.hero h1 { font-size:28px; font-weight:800; margin-bottom:8px; }
+.hero p { font-size:14px; color:rgba(255,255,255,0.6); max-width:600px; }
+.hero-stats { display:flex; gap:32px; margin-top:24px; }
+.hero-stat-val { font-size:24px; font-weight:800; }
+.hero-stat-label { font-size:11px; color:rgba(255,255,255,0.4); margin-top:2px; }
+
+/* Container */
+.container { max-width:1100px; margin:0 auto; padding:32px 24px; }
+
+/* Nav tabs */
+.nav-tabs { display:flex; gap:4px; background:var(--white); border-radius:var(--radius-lg); padding:4px; border:1px solid var(--border); margin-bottom:28px; overflow-x:auto; }
+.nav-tab {
+  padding:10px 18px; border-radius:var(--radius); font-size:13px; font-weight:600;
+  cursor:pointer; transition:all 0.15s; white-space:nowrap; color:var(--text-secondary);
+  border:none; background:transparent;
+}
+.nav-tab:hover { background:var(--bg); }
+.nav-tab.active { background:var(--red); color:#fff; }
+
+/* Sections */
+.section { display:none; }
+.section.active { display:block; }
+
+/* Cards */
+.card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px; }
+.card h3 { font-size:15px; font-weight:700; margin-bottom:8px; }
+.card p { font-size:13px; color:var(--text-secondary); line-height:1.6; }
+
+/* MVP Section */
+.mvp-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px; }
+.mvp-card {
+  background:var(--white); border:1.5px solid var(--border); border-radius:var(--radius-lg);
+  padding:24px; position:relative; transition:all 0.2s;
+}
+.mvp-card:hover { border-color:var(--red); box-shadow:0 4px 16px rgba(0,0,0,0.06); }
+.mvp-card.highlight { border-color:var(--red); background:var(--red-light); }
+.mvp-num { position:absolute; top:16px; right:16px; width:28px; height:28px; border-radius:50%; background:var(--red); color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; }
+.mvp-card h4 { font-size:15px; font-weight:700; margin-bottom:6px; padding-right:40px; }
+.mvp-card p { font-size:12px; color:var(--text-secondary); line-height:1.6; }
+.mvp-tag { display:inline-flex; padding:3px 10px; border-radius:12px; font-size:10px; font-weight:600; margin-top:10px; }
+.mvp-stories { margin-top:14px; padding-top:12px; border-top:1px solid var(--border-light); }
+.mvp-story { font-size:11px; color:var(--text-secondary); padding:3px 0; display:flex; gap:6px; }
+.mvp-story::before { content:'▸'; color:var(--red); font-weight:700; }
+.mvp-full { grid-column:1/-1; }
+
+/* Sprint timeline */
+.sprint-timeline { position:relative; }
+.sprint-phase {
+  margin-bottom:36px; position:relative;
+  padding-left:32px;
+}
+.sprint-phase::before {
+  content:''; position:absolute; left:11px; top:28px; bottom:-36px; width:2px;
+  background:var(--border);
+}
+.sprint-phase:last-child::before { display:none; }
+.phase-dot {
+  position:absolute; left:2px; top:6px; width:20px; height:20px; border-radius:50%;
+  border:3px solid var(--border); background:var(--white); z-index:1;
+}
+.phase-dot.mvp { border-color:var(--red); background:var(--red); }
+.phase-dot.v1 { border-color:var(--blue); background:var(--blue); }
+.phase-dot.v2 { border-color:var(--purple); background:var(--purple); }
+.phase-dot.v3 { border-color:var(--green); background:var(--green); }
+.phase-label {
+  display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;
+}
+.phase-label .tag {
+  padding:2px 8px; border-radius:10px; font-size:9px; font-weight:700;
+}
+.sprint-card {
+  background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg);
+  margin-bottom:12px; overflow:hidden; transition:all 0.2s;
+}
+.sprint-card:hover { border-color:var(--text-muted); }
+.sprint-header {
+  padding:16px 20px; display:flex; align-items:center; gap:14px; cursor:pointer;
+}
+.sprint-header:hover { background:var(--bg); }
+.sprint-num {
+  width:32px; height:32px; border-radius:var(--radius); display:flex; align-items:center;
+  justify-content:center; font-size:12px; font-weight:800; flex-shrink:0;
+}
+.sprint-title { flex:1; }
+.sprint-title strong { font-size:14px; display:block; }
+.sprint-title span { font-size:11px; color:var(--text-muted); }
+.sprint-meta { display:flex; gap:12px; align-items:center; }
+.sprint-meta-item { font-size:11px; color:var(--text-muted); display:flex; align-items:center; gap:4px; }
+.sprint-chevron { transition:transform 0.2s; color:var(--text-muted); }
+.sprint-chevron.open { transform:rotate(180deg); }
+.sprint-body { padding:0 20px 20px; display:none; }
+.sprint-body.open { display:block; }
+.sprint-cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.sprint-col h5 { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted); margin-bottom:10px; }
+.task-item {
+  padding:8px 12px; background:var(--bg); border-radius:var(--radius); margin-bottom:6px;
+  font-size:12px; display:flex; align-items:flex-start; gap:8px;
+}
+.task-icon { flex-shrink:0; width:18px; height:18px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:10px; }
+.task-item .task-text { flex:1; }
+.task-item .task-text strong { font-weight:600; }
+.task-item .task-pts { font-size:10px; font-weight:700; color:var(--text-muted); white-space:nowrap; }
+.deliverable-item {
+  padding:8px 12px; border-left:3px solid var(--green); background:var(--green-light);
+  border-radius:0 var(--radius) var(--radius) 0; margin-bottom:6px; font-size:12px;
+}
+.deliverable-item strong { font-weight:600; }
+.dep-item {
+  padding:6px 10px; border-left:3px solid var(--yellow); background:var(--yellow-light);
+  border-radius:0 var(--radius) var(--radius) 0; margin-bottom:6px; font-size:11px; color:var(--text-secondary);
+}
+.risk-item {
+  padding:6px 10px; border-left:3px solid var(--orange); background:var(--orange-light);
+  border-radius:0 var(--radius) var(--radius) 0; margin-bottom:6px; font-size:11px; color:var(--text-secondary);
+}
+
+/* Gantt-like visual */
+.gantt { margin:24px 0; overflow-x:auto; }
+.gantt-table { width:100%; border-collapse:collapse; min-width:900px; }
+.gantt-table th {
+  padding:8px 4px; font-size:9px; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.3px; color:var(--text-muted); border-bottom:2px solid var(--border);
+  text-align:center; background:var(--white);
+}
+.gantt-table th:first-child { text-align:left; padding-left:12px; min-width:180px; }
+.gantt-table td { padding:6px 4px; border-bottom:1px solid var(--border-light); vertical-align:middle; }
+.gantt-table td:first-child { font-size:12px; font-weight:600; padding-left:12px; }
+.gantt-bar {
+  height:20px; border-radius:4px; min-width:4px;
+}
+.gantt-cell { position:relative; }
+.gantt-milestone {
+  width:14px; height:14px; background:var(--red); border-radius:50%; margin:0 auto;
+  border:2px solid var(--white); box-shadow:0 0 0 2px var(--red);
+}
+
+/* Stack info */
+.stack-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0; }
+.stack-card {
+  background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:18px; text-align:center;
+}
+.stack-card h4 { font-size:13px; font-weight:700; margin-bottom:4px; }
+.stack-card p { font-size:11px; color:var(--text-muted); }
+.stack-items { margin-top:10px; display:flex; flex-wrap:wrap; gap:4px; justify-content:center; }
+.stack-item {
+  padding:3px 10px; border-radius:12px; font-size:10px; font-weight:600;
+  background:var(--bg); color:var(--text-secondary);
+}
+
+/* Metrics */
+.metrics-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
+.metric-card {
+  background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:18px;
+}
+.metric-card .label { font-size:11px; color:var(--text-muted); font-weight:500; }
+.metric-card .value { font-size:22px; font-weight:800; margin-top:4px; }
+.metric-card .sub { font-size:11px; color:var(--text-muted); margin-top:4px; }
+
+/* Team */
+.team-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:20px 0; }
+.team-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px; }
+.team-role { font-size:13px; font-weight:700; margin-bottom:4px; }
+.team-qty { font-size:11px; color:var(--text-muted); margin-bottom:8px; }
+.team-resp { font-size:12px; color:var(--text-secondary); line-height:1.5; }
+
+/* View toggle */
+.view-toggle {
+  display:flex; align-items:center; gap:12px; margin-top:24px; position:relative; z-index:1;
+}
+.toggle-pills {
+  display:flex; background:rgba(255,255,255,0.1); border-radius:20px; padding:3px;
+}
+.toggle-pill {
+  padding:6px 18px; border-radius:17px; font-size:12px; font-weight:600;
+  cursor:pointer; transition:all 0.2s; border:none; color:rgba(255,255,255,0.5);
+  background:transparent;
+}
+.toggle-pill.active {
+  background:var(--red); color:#fff; box-shadow:0 2px 8px rgba(227,27,35,0.3);
+}
+.toggle-pill:hover:not(.active) {
+  background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.8);
+}
+.toggle-hint {
+  font-size:11px; color:rgba(255,255,255,0.3); margin-top:6px; position:relative; z-index:1;
+}
+
+/* Responsive */
+@media (max-width:768px) {
+  .hero { padding:28px 20px; }
+  .hero-stats { flex-wrap:wrap; gap:16px; }
+  .mvp-grid { grid-template-columns:1fr; }
+  .sprint-cols { grid-template-columns:1fr; }
+  .stack-grid { grid-template-columns:1fr; }
+  .metrics-row { grid-template-columns:repeat(2,1fr); }
+  .team-grid { grid-template-columns:1fr; }
+  .gantt-table { min-width:700px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚡ Roadmap Técnico v1.0</div>
+  <h1>Interface Única de Vendas</h1>
+  <p>Roadmap de desenvolvimento com sprints quinzenais — do MVP à solução completa. Grupo Linhares Honda.</p>
+  <div class="hero-stats">
+    <div><div class="hero-stat-val" style="color:var(--red)">12</div><div class="hero-stat-label">Sprints</div></div>
+    <div><div class="hero-stat-val">24</div><div class="hero-stat-label">Semanas</div></div>
+    <div><div class="hero-stat-val" style="color:var(--green)">4</div><div class="hero-stat-label">Releases</div></div>
+    <div><div class="hero-stat-val">48</div><div class="hero-stat-label">Requisitos</div></div>
+  </div>
+  <div class="view-toggle">
+    <div class="toggle-pills">
+      <button class="toggle-pill active" onclick="setMode('otimista',this)">⚡ Otimista</button>
+      <button class="toggle-pill" onclick="setMode('realista',this)">🎯 Realista (+50%)</button>
+    </div>
+  </div>
+  <div class="toggle-hint">Otimista: sprints de 2 semanas (24 sem total) · Realista: sprints de 3 semanas (36 sem total)</div>
+</div>
+
+<div class="container">
+
+<!-- NAV -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('visao',this)">Visão Geral</button>
+  <button class="nav-tab" onclick="showSection('mvp',this)">MVP</button>
+  <button class="nav-tab" onclick="showSection('sprints',this)">Sprints</button>
+  <button class="nav-tab" onclick="showSection('gantt',this)">Cronograma</button>
+</div>
+
+<!-- ═══ VISÃO GERAL ═══ -->
+<div class="section active" id="visao">
+  <h2 style="font-size:18px;font-weight:700;margin-bottom:6px">Estratégia de Entregas</h2>
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px">O desenvolvimento está dividido em 4 releases, cada uma com valor de negócio entregável e testável pelo usuário final.</p>
+
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="label">Release 1 — MVP</div>
+      <div class="value" style="color:var(--red)">6 sem</div>
+      <div class="sub">Sprints 1–3 · Cadastro + Proposta + Fandi</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Release 2 — Pipeline</div>
+      <div class="value" style="color:var(--blue)">6 sem</div>
+      <div class="sub">Sprints 4–6 · Pipeline + Pagamentos + Seminovos</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Release 3 — Integrações</div>
+      <div class="value" style="color:var(--purple)">6 sem</div>
+      <div class="sub">Sprints 7–9 · Holmes + IHS + Gestor</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Release 4 — Escala</div>
+      <div class="value" style="color:var(--green)">6 sem</div>
+      <div class="sub">Sprints 10–12 · Multi-filial + Mobile + Go-Live</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>Premissas do Roadmap</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px">
+      <div style="font-size:12px;color:var(--text-secondary)">
+        <strong style="display:block;margin-bottom:4px">Modelo de entregas</strong>
+        Sprints quinzenais com review ao final de cada sprint. Deploy contínuo em ambiente de homologação. Releases em produção a cada 3 sprints.
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary)">
+        <strong style="display:block;margin-bottom:4px">Validação com usuário</strong>
+        A cada sprint, 2-3 vendedores e 1 gestor testam as funcionalidades entregues em ambiente de homologação. Feedback incorporado no sprint seguinte.
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary)">
+        <strong style="display:block;margin-bottom:4px">Dependências externas</strong>
+        APIs do Linx, Fandi, IHS e Holmes dependem de documentação e credenciais fornecidas pelo Grupo Linhares. O roadmap assume que o acesso será concedido até o Sprint 2.
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary)">
+        <strong style="display:block;margin-bottom:4px">Escopo protegido</strong>
+        O MVP é imutável — qualquer funcionalidade nova entra no backlog pós-MVP. Mudanças de escopo dentro de uma release só com aprovação do Grupo Linhares.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Critérios de Sucesso por Release</h3>
+    <div style="margin-top:12px">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-light)">
+        <span style="width:80px;font-size:11px;font-weight:700;color:var(--red)">MVP</span>
+        <span style="font-size:12px;color:var(--text-secondary);flex:1">Vendedor realiza venda à vista do zero (cadastro → proposta → faturamento no Linx) sem abrir outro sistema. Erro cadastral < 10%.</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-light)">
+        <span style="width:80px;font-size:11px;font-weight:700;color:var(--blue)">Release 2</span>
+        <span style="font-size:12px;color:var(--text-secondary);flex:1">Pipeline completo com 8 etapas funcionais. Gestor visualiza posição de cada negociação em tempo real. Bússola e Pitom desligados.</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-light)">
+        <span style="width:80px;font-size:11px;font-weight:700;color:var(--purple)">Release 3</span>
+        <span style="font-size:12px;color:var(--text-secondary);flex:1">100% dos fluxos de aprovação passam pelo Holmes via API. Consórcio (IHS) integrado. Dashboard gerencial com KPIs da equipe.</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0">
+        <span style="width:80px;font-size:11px;font-weight:700;color:var(--green)">Release 4</span>
+        <span style="font-size:12px;color:var(--text-secondary);flex:1">Operação em 3 filiais (CE, BA, MA). App mobile funcional. Syonet desligado. Sistema é a única interface do vendedor.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MVP ═══ -->
+<div class="section" id="mvp">
+  <h2 style="font-size:18px;font-weight:700;margin-bottom:6px">MVP — Minimum Viable Product</h2>
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">O menor escopo que entrega valor real para o vendedor no dia a dia. Foco nas 3 dores mais críticas levantadas nas reuniões.</p>
+  <p style="font-size:12px;color:var(--text-muted);margin-bottom:24px">Sprints 1–3 · 6 semanas · Release em produção ao final</p>
+
+  <div class="metrics-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="metric-card" style="border-left:3px solid var(--red)">
+      <div class="label">Dor #1 que resolve</div>
+      <div class="value" style="font-size:18px">70% → &lt;5%</div>
+      <div class="sub">Erro cadastral na base</div>
+    </div>
+    <div class="metric-card" style="border-left:3px solid var(--red)">
+      <div class="label">Dor #2 que resolve</div>
+      <div class="value" style="font-size:18px">4 → 1</div>
+      <div class="sub">Passos para faturar</div>
+    </div>
+    <div class="metric-card" style="border-left:3px solid var(--red)">
+      <div class="label">Dor #3 que resolve</div>
+      <div class="value" style="font-size:18px">5x → 1x</div>
+      <div class="sub">Redigitação de dados</div>
+    </div>
+  </div>
+
+  <div class="mvp-grid">
+    <div class="mvp-card highlight">
+      <div class="mvp-num">1</div>
+      <h4>Cadastro Unificado de Clientes</h4>
+      <p>Base única com validação de CPF via Receita Federal, deduplicação automática, enriquecimento progressivo e campos obrigatórios na origem. Substitui o cadastro do Syonet.</p>
+      <div class="mvp-tag" style="background:var(--red-light);color:var(--red)">Sprint 1 — Fundação</div>
+      <div class="mvp-stories">
+        <div class="mvp-story">Busca por CPF com auto-preenchimento de dados existentes</div>
+        <div class="mvp-story">Alerta de deduplicação (cliente já existe com outro vendedor)</div>
+        <div class="mvp-story">Validação de CPF em tempo real (formato + consulta)</div>
+        <div class="mvp-story">Campos obrigatórios: nome, CPF, telefone, email, endereço</div>
+        <div class="mvp-story">Histórico do cliente (compras anteriores, veículos)</div>
+        <div class="mvp-story">CRUD completo com soft-delete e log de alterações</div>
+      </div>
+    </div>
+
+    <div class="mvp-card highlight">
+      <div class="mvp-num">2</div>
+      <h4>Proposta Comercial → Linx</h4>
+      <p>Geração de proposta com envio automático ao ERP Linx via API. Elimina os 4 passos manuais do faturamento: Interface Única monta a proposta e o Linx recebe pronta.</p>
+      <div class="mvp-tag" style="background:var(--red-light);color:var(--red)">Sprint 2 — Core</div>
+      <div class="mvp-stories">
+        <div class="mvp-story">Seleção de veículo (catálogo 0km com fotos reais)</div>
+        <div class="mvp-story">Montagem de proposta com cálculos automáticos</div>
+        <div class="mvp-story">Envio da proposta ao Linx via API REST</div>
+        <div class="mvp-story">Retorno do status do Linx (aceito, pendente, erro)</div>
+        <div class="mvp-story">Impressão/PDF da proposta para o cliente</div>
+        <div class="mvp-story">Fluxo de venda à vista completo (sem financiamento)</div>
+      </div>
+    </div>
+
+    <div class="mvp-card highlight">
+      <div class="mvp-num">3</div>
+      <h4>Integração Fandi (Financiamento)</h4>
+      <p>Consulta e simulação de financiamento sem sair da Interface Única. O vendedor preenche uma vez, o sistema envia ao Fandi e retorna as condições em tempo real.</p>
+      <div class="mvp-tag" style="background:var(--red-light);color:var(--red)">Sprint 3 — Integração</div>
+      <div class="mvp-stories">
+        <div class="mvp-story">Simulação de financiamento (valor, entrada, parcelas)</div>
+        <div class="mvp-story">Envio automático de dados do cliente para o Fandi</div>
+        <div class="mvp-story">Retorno de condições aprovadas (bancos, taxas, parcelas)</div>
+        <div class="mvp-story">Comparativo de propostas de diferentes bancos</div>
+        <div class="mvp-story">Status de aprovação em tempo real</div>
+        <div class="mvp-story">Fluxo de venda com financiamento ponta a ponta</div>
+      </div>
+    </div>
+
+    <div class="mvp-card">
+      <div class="mvp-num" style="background:var(--text-muted)">∞</div>
+      <h4>Infraestrutura & Fundação Técnica</h4>
+      <p>Base técnica construída no Sprint 1 que sustenta todo o projeto: autenticação, banco de dados, API, CI/CD, ambientes.</p>
+      <div class="mvp-tag" style="background:var(--bg);color:var(--text-muted)">Transversal — Sprint 1</div>
+      <div class="mvp-stories">
+        <div class="mvp-story">Setup do projeto (monorepo, linting, CI/CD)</div>
+        <div class="mvp-story">Banco de dados relacional com schema versionado</div>
+        <div class="mvp-story">Autenticação com roles (vendedor, gestor, admin)</div>
+        <div class="mvp-story">API RESTful com documentação OpenAPI</div>
+        <div class="mvp-story">Ambientes: dev, homologação, produção</div>
+        <div class="mvp-story">Logging, monitoramento e alertas básicos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--green)">
+    <h3 style="color:var(--green)">O que o vendedor consegue fazer após o MVP</h3>
+    <p style="margin-top:8px">Abrir a Interface Única → cadastrar cliente com CPF (auto-preenche se já existe) → selecionar moto do catálogo → montar proposta → simular financiamento no Fandi → aprovar condições → enviar proposta ao Linx → faturar. <strong>Tudo em uma única tela, sem trocar de sistema.</strong></p>
+  </div>
+</div>
+
+<!-- ═══ SPRINTS ═══ -->
+<div class="section" id="sprints">
+  <h2 style="font-size:18px;font-weight:700;margin-bottom:6px">Sprints Quinzenais</h2>
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px">12 sprints de 2 semanas cada, organizados em 4 releases. Clique em cada sprint para ver o detalhamento.</p>
+
+  <div class="sprint-timeline">
+
+    <!-- FASE MVP -->
+    <div class="sprint-phase">
+      <div class="phase-dot mvp"></div>
+      <div class="phase-label" style="color:var(--red)">
+        Release 1 — MVP
+        <span class="tag" style="background:var(--red-light);color:var(--red)">Semanas 1–6</span>
+      </div>
+
+      <!-- Sprint 1 -->
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--red-light);color:var(--red)">S1</div>
+          <div class="sprint-title">
+            <strong>Fundação + Cadastro Unificado</strong>
+            <span>Sem 1–2 · Jul 01 – Jul 14</span>
+          </div>
+          <div class="sprint-meta">
+            <div class="sprint-meta-item">📦 34 pts</div>
+            <div class="sprint-meta-item">🎯 12 tasks</div>
+          </div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Backend</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">⚙</div><div class="task-text"><strong>Setup do projeto</strong> — Monorepo, CI/CD, Docker, ambientes dev/homol</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">🗄</div><div class="task-text"><strong>Schema do banco</strong> — Tabelas: clientes, veículos, vendedores, filiais, logs</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">🔐</div><div class="task-text"><strong>Autenticação</strong> — JWT + roles (vendedor/gestor/admin) + refresh token</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">📡</div><div class="task-text"><strong>API Clientes</strong> — CRUD completo + busca por CPF + deduplicação</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">✓</div><div class="task-text"><strong>Validação CPF</strong> — Consulta Receita Federal + formatação + campo único</div><div class="task-pts">3 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Frontend</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🎨</div><div class="task-text"><strong>Design System</strong> — Componentes base (inputs, botões, cards, layout)</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📐</div><div class="task-text"><strong>Layout principal</strong> — Sidebar, header, navegação, responsivo</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">👤</div><div class="task-text"><strong>Tela de cadastro</strong> — Formulário com CPF auto-fill + deduplicação visual</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">🔑</div><div class="task-text"><strong>Login</strong> — Tela de autenticação + redirecionamento por role</div><div class="task-pts">2 pts</div></div>
+
+              <h5 style="margin-top:16px">Entregáveis</h5>
+              <div class="deliverable-item"><strong>✅ Sistema base rodando</strong> — com login, cadastro de clientes e validação de CPF funcional</div>
+              <div class="deliverable-item"><strong>✅ Ambiente de homologação</strong> — acessível para testes do Grupo Linhares</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sprint 2 -->
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--red-light);color:var(--red)">S2</div>
+          <div class="sprint-title">
+            <strong>Catálogo + Proposta + API Linx</strong>
+            <span>Sem 3–4 · Jul 15 – Jul 28</span>
+          </div>
+          <div class="sprint-meta">
+            <div class="sprint-meta-item">📦 38 pts</div>
+            <div class="sprint-meta-item">🎯 11 tasks</div>
+          </div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Backend</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">🏍</div><div class="task-text"><strong>API Veículos</strong> — CRUD, catálogo 0km com fotos, filtros por categoria</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">📄</div><div class="task-text"><strong>API Propostas</strong> — Criar, calcular valores, aplicar descontos, gerar PDF</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🔗</div><div class="task-text"><strong>Integração Linx</strong> — Envio de proposta via API REST + tratamento de retorno</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">🔄</div><div class="task-text"><strong>Sync Linx</strong> — Polling de status (aceito/pendente/erro) + retry</div><div class="task-pts">3 pts</div></div>
+
+              <h5 style="margin-top:16px">Dependências</h5>
+              <div class="dep-item">⚠ Credenciais da API Linx (Grupo Linhares)</div>
+              <div class="dep-item">⚠ Documentação dos endpoints Linx</div>
+            </div>
+            <div class="sprint-col">
+              <h5>Frontend</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📋</div><div class="task-text"><strong>Catálogo de motos</strong> — Grid com fotos reais, filtros, busca, abas novos/seminovos</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">📝</div><div class="task-text"><strong>Tela de proposta</strong> — Formulário com cálculos em tempo real + preview</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">🖨</div><div class="task-text"><strong>PDF da proposta</strong> — Geração client-side com logo e dados formatados</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🔁</div><div class="task-text"><strong>Fluxo venda à vista</strong> — Wizard completo: cliente → veículo → proposta → Linx</div><div class="task-pts">4 pts</div></div>
+
+              <h5 style="margin-top:16px">Entregáveis</h5>
+              <div class="deliverable-item"><strong>✅ Venda à vista ponta a ponta</strong> — cadastro → catálogo → proposta → Linx</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sprint 3 -->
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--red-light);color:var(--red)">S3</div>
+          <div class="sprint-title">
+            <strong>Integração Fandi + Release MVP</strong>
+            <span>Sem 5–6 · Jul 29 – Ago 11</span>
+          </div>
+          <div class="sprint-meta">
+            <div class="sprint-meta-item">📦 36 pts</div>
+            <div class="sprint-meta-item">🎯 10 tasks</div>
+          </div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Backend</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">💰</div><div class="task-text"><strong>Integração Fandi</strong> — Envio de dados do cliente + simulação de financiamento</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">🏦</div><div class="task-text"><strong>Multi-banco</strong> — Retorno de propostas de diferentes bancos + comparativo</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">📊</div><div class="task-text"><strong>Status em tempo real</strong> — Webhook/polling de aprovação do financiamento</div><div class="task-pts">3 pts</div></div>
+
+              <h5 style="margin-top:16px">Dependências</h5>
+              <div class="dep-item">⚠ Credenciais da API Fandi</div>
+              <div class="dep-item">⚠ Sandbox Fandi para testes</div>
+            </div>
+            <div class="sprint-col">
+              <h5>Frontend</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">💳</div><div class="task-text"><strong>Tela de financiamento</strong> — Simulador + comparativo de bancos + seleção</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🔁</div><div class="task-text"><strong>Fluxo com financiamento</strong> — Wizard estendido com etapa de simulação Fandi</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">🧪</div><div class="task-text"><strong>Testes E2E</strong> — Fluxo completo à vista e com financiamento</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🚀</div><div class="task-text"><strong>Deploy produção</strong> — Setup prod, migração de dados, rollback plan</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">📚</div><div class="task-text"><strong>Treinamento</strong> — Manual do usuário + sessão com vendedores piloto</div><div class="task-pts">2 pts</div></div>
+
+              <h5 style="margin-top:16px">Entregáveis</h5>
+              <div class="deliverable-item"><strong>🚀 MVP EM PRODUÇÃO</strong> — Venda à vista + financiamento ponta a ponta</div>
+              <div class="deliverable-item"><strong>✅ Piloto</strong> — 5 vendedores usando em Fortaleza</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE V1 -->
+    <div class="sprint-phase">
+      <div class="phase-dot v1"></div>
+      <div class="phase-label" style="color:var(--blue)">
+        Release 2 — Pipeline Completo
+        <span class="tag" style="background:var(--blue-light);color:var(--blue)">Semanas 7–12</span>
+      </div>
+
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--blue-bg);color:var(--blue)">S4</div>
+          <div class="sprint-title">
+            <strong>Pipeline de 8 Etapas + Dashboard Vendedor</strong>
+            <span>Sem 7–8 · Ago 12 – Ago 25</span>
+          </div>
+          <div class="sprint-meta"><div class="sprint-meta-item">📦 36 pts</div><div class="sprint-meta-item">🎯 10 tasks</div></div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📊</div><div class="task-text"><strong>Pipeline kanban</strong> — 8 colunas: Prospecção → Qualificar → Proposta → Pagamentos → Financiamentos → Aprovação → Faturar → Entregar</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🔀</div><div class="task-text"><strong>Step-skipping inteligente</strong> — Pular etapas conforme fluxo (à vista salta financiamento, etc.)</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">📈</div><div class="task-text"><strong>Dashboard do vendedor</strong> — Métricas pessoais, vendas do mês, pipeline, atividade recente</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">🔔</div><div class="task-text"><strong>Notificações</strong> — Alertas de mudança de status, aprovações pendentes</div><div class="task-pts">3 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Técnico</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🗄</div><div class="task-text"><strong>Schema vendas</strong> — Tabelas de negociações, etapas, histórico de movimentação</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📡</div><div class="task-text"><strong>API Pipeline</strong> — CRUD de deals, movimentação entre etapas, filtros</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">⏰</div><div class="task-text"><strong>SLA por etapa</strong> — Tempo máximo em cada coluna + alertas de atraso</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🧩</div><div class="task-text"><strong>Drag & drop</strong> — Movimentação visual de cards no kanban</div><div class="task-pts">2 pts</div></div>
+
+              <h5 style="margin-top:16px">Entregáveis</h5>
+              <div class="deliverable-item"><strong>✅ Pipeline visual</strong> — Kanban com 8 etapas e movimentação inteligente</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--blue-bg);color:var(--blue)">S5</div>
+          <div class="sprint-title">
+            <strong>Pagamentos + Terminal de Recebimento</strong>
+            <span>Sem 9–10 · Ago 26 – Set 08</span>
+          </div>
+          <div class="sprint-meta"><div class="sprint-meta-item">📦 34 pts</div><div class="sprint-meta-item">🎯 9 tasks</div></div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">💳</div><div class="task-text"><strong>Terminal de pagamentos</strong> — PIX (QR code + copia-e-cola), cartão de crédito (parcelamento), transferência bancária</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📱</div><div class="task-text"><strong>PIX integrado</strong> — Geração de QR code dinâmico + confirmação automática</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">💰</div><div class="task-text"><strong>Conciliação</strong> — Match automático pagamento recebido vs. proposta</div><div class="task-pts">5 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">🔄</div><div class="task-text"><strong>Fluxo veículo + troca</strong> — Etapa de avaliação do usado + cálculo de diferença</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">📸</div><div class="task-text"><strong>Avaliação de seminovo</strong> — Upload de fotos, consulta FIPE, cálculo % FIPE (absorve Pitom)</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">📦</div><div class="task-text"><strong>Gestão de seminovos</strong> — Estoque, status, preparação, margens (absorve Bússola)</div><div class="task-pts">6 pts</div></div>
+
+              <h5 style="margin-top:16px">Entregáveis</h5>
+              <div class="deliverable-item"><strong>✅ Terminal de pagamentos</strong> — PIX, cartão e transferência integrados</div>
+              <div class="deliverable-item"><strong>✅ Seminovos</strong> — Avaliação + estoque (Pitom e Bússola absorvidos)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--blue-bg);color:var(--blue)">S6</div>
+          <div class="sprint-title">
+            <strong>5 Fluxos de Venda + Release 2</strong>
+            <span>Sem 11–12 · Set 09 – Set 22</span>
+          </div>
+          <div class="sprint-meta"><div class="sprint-meta-item">📦 32 pts</div><div class="sprint-meta-item">🎯 9 tasks</div></div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">1️⃣</div><div class="task-text"><strong>Fluxo à vista</strong> — Validação completa e testes E2E</div><div class="task-pts">2 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">2️⃣</div><div class="task-text"><strong>Fluxo à vista + veículo</strong> — Com avaliação de troca integrada</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">3️⃣</div><div class="task-text"><strong>Fluxo financiamento</strong> — Fandi + Linx orquestrados</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">4️⃣</div><div class="task-text"><strong>Fluxo financiamento + veículo</strong> — Troca + financiamento combinados</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">5️⃣</div><div class="task-text"><strong>Fluxo consórcio</strong> — Registro para etapa IHS (preparação para Sprint 8)</div><div class="task-pts">3 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Qualidade & Release</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">🧪</div><div class="task-text"><strong>Testes E2E</strong> — 5 fluxos completos com dados reais</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">🔒</div><div class="task-text"><strong>Auditoria de segurança</strong> — Pentest básico, LGPD, criptografia de dados sensíveis</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🚀</div><div class="task-text"><strong>Release 2 em produção</strong> — Migração, rollout para equipe Fortaleza completa</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🗑</div><div class="task-text"><strong>Desligar Bússola e Pitom</strong> — Migração de dados + desativação dos acessos</div><div class="task-pts">3 pts</div></div>
+
+              <h5 style="margin-top:16px">Entregáveis</h5>
+              <div class="deliverable-item"><strong>🚀 RELEASE 2 EM PRODUÇÃO</strong> — Pipeline + pagamentos + 5 fluxos + seminovos</div>
+              <div class="deliverable-item"><strong>🗑 Bússola e Pitom desligados</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE V2 -->
+    <div class="sprint-phase">
+      <div class="phase-dot v2"></div>
+      <div class="phase-label" style="color:var(--purple)">
+        Release 3 — Integrações Completas
+        <span class="tag" style="background:var(--purple-light);color:var(--purple)">Semanas 13–18</span>
+      </div>
+
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--purple-light);color:var(--purple)">S7</div>
+          <div class="sprint-title"><strong>Holmes (Workflows de Aprovação)</strong><span>Sem 13–14 · Set 23 – Out 06</span></div>
+          <div class="sprint-meta"><div class="sprint-meta-item">📦 34 pts</div></div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">⚡</div><div class="task-text"><strong>API Holmes</strong> — Disparo de workflow de aprovação (desconto, margem, crédito)</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">📋</div><div class="task-text"><strong>Painel de aprovações</strong> — Gestor vê pendências com contexto completo (deal + cliente + proposta)</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🔔</div><div class="task-text"><strong>Notificações Holmes</strong> — Push quando aprovação é concedida ou negada</div><div class="task-pts">3 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📎</div><div class="task-text"><strong>Anexos digitais</strong> — Upload de documentos do deal (CNH, comprovante) direto no Holmes</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">📜</div><div class="task-text"><strong>Histórico de aprovações</strong> — Timeline completa de quem aprovou o quê e quando</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">⏱</div><div class="task-text"><strong>SLA de aprovação</strong> — Tempo máximo + escalação automática</div><div class="task-pts">3 pts</div></div>
+              <div class="deliverable-item" style="margin-top:16px"><strong>✅ Fluxo de aprovação via Holmes</strong> — sem trocar de sistema</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--purple-light);color:var(--purple)">S8</div>
+          <div class="sprint-title"><strong>IHS (Consórcio Honda) + Sigma</strong><span>Sem 15–16 · Out 07 – Out 20</span></div>
+          <div class="sprint-meta"><div class="sprint-meta-item">📦 32 pts</div></div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">🤝</div><div class="task-text"><strong>Integração IHS</strong> — Consulta de cotas, contemplações, status do consórcio</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📊</div><div class="task-text"><strong>Integração Sigma</strong> — CRM de consórcio, acompanhamento de carteira</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🔁</div><div class="task-text"><strong>Fluxo consórcio completo</strong> — Da simulação à contemplação dentro da Interface Única</div><div class="task-pts">5 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">📈</div><div class="task-text"><strong>Relatórios de consórcio</strong> — Carteira, contemplações, inadimplência</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🔔</div><div class="task-text"><strong>Alertas de contemplação</strong> — Notificação quando cota é contemplada</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">🧪</div><div class="task-text"><strong>Testes de integração</strong> — IHS + Sigma + fluxo completo E2E</div><div class="task-pts">5 pts</div></div>
+              <div class="deliverable-item" style="margin-top:16px"><strong>✅ Consórcio integrado</strong> — IHS + Sigma na Interface Única</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--purple-light);color:var(--purple)">S9</div>
+          <div class="sprint-title"><strong>Dashboard Gerencial + Release 3</strong><span>Sem 17–18 · Out 21 – Nov 03</span></div>
+          <div class="sprint-meta"><div class="sprint-meta-item">📦 34 pts</div></div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">📊</div><div class="task-text"><strong>Dashboard gerencial</strong> — KPIs da equipe, ranking, faturamento por loja, pipeline geral</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">🔍</div><div class="task-text"><strong>Filtros avançados</strong> — Por loja, vendedor, período, modalidade de venda</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">📈</div><div class="task-text"><strong>Metas & acompanhamento</strong> — Meta por vendedor/loja + % atingimento em tempo real</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">⚠</div><div class="task-text"><strong>Alertas inteligentes</strong> — Vendedor abaixo da meta, deals parados, aprovações atrasadas</div><div class="task-pts">3 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Qualidade & Release</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">📊</div><div class="task-text"><strong>Exportação de relatórios</strong> — PDF e Excel dos dashboards</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">🧪</div><div class="task-text"><strong>Testes de carga</strong> — Performance com 50 usuários simultâneos</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🚀</div><div class="task-text"><strong>Release 3 em produção</strong></div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">📚</div><div class="task-text"><strong>Treinamento gestores</strong> — Sessão dedicada para o dashboard gerencial</div><div class="task-pts">2 pts</div></div>
+
+              <h5 style="margin-top:16px">Entregáveis</h5>
+              <div class="deliverable-item"><strong>🚀 RELEASE 3 EM PRODUÇÃO</strong> — Holmes + IHS + Sigma + Dashboard Gestor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE V3 -->
+    <div class="sprint-phase">
+      <div class="phase-dot v3"></div>
+      <div class="phase-label" style="color:var(--green)">
+        Release 4 — Escala & Go-Live
+        <span class="tag" style="background:var(--green-light);color:var(--green)">Semanas 19–24</span>
+      </div>
+
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--green-bg);color:var(--green)">S10</div>
+          <div class="sprint-title"><strong>Multi-filial + Permissões Avançadas</strong><span>Sem 19–20 · Nov 04 – Nov 17</span></div>
+          <div class="sprint-meta"><div class="sprint-meta-item">📦 34 pts</div></div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🏪</div><div class="task-text"><strong>Multi-filial</strong> — Isolamento de dados por loja, visão consolidada para gestor</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">🔐</div><div class="task-text"><strong>Permissões granulares</strong> — Admin, gestor regional, gestor loja, vendedor, financeiro</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📋</div><div class="task-text"><strong>Regras por filial</strong> — Margem mínima, desconto máximo, aprovadores por região</div><div class="task-pts">5 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">🔄</div><div class="task-text"><strong>Migração Bahia</strong> — Importação de dados + configuração da filial BA</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">🔄</div><div class="task-text"><strong>Migração Maranhão</strong> — Importação de dados + configuração da filial MA</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">📚</div><div class="task-text"><strong>Treinamento BA + MA</strong> — Sessões remotas com equipes regionais</div><div class="task-pts">3 pts</div></div>
+              <div class="deliverable-item" style="margin-top:16px"><strong>✅ 3 filiais operando</strong> — CE, BA e MA na Interface Única</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--green-bg);color:var(--green)">S11</div>
+          <div class="sprint-title"><strong>Mobile + PWA + Catálogo Digital</strong><span>Sem 21–22 · Nov 18 – Dez 01</span></div>
+          <div class="sprint-meta"><div class="sprint-meta-item">📦 32 pts</div></div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">📱</div><div class="task-text"><strong>PWA</strong> — App instalável no celular/tablet com funcionamento offline básico</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📷</div><div class="task-text"><strong>Câmera nativa</strong> — Captura de fotos para avaliação de seminovos direto do app</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">📖</div><div class="task-text"><strong>Catálogo digital</strong> — Versão compartilhável para o cliente (link ou QR code)</div><div class="task-pts">5 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Funcionalidades</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">📲</div><div class="task-text"><strong>Push notifications</strong> — Alertas no celular para aprovações e status</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🎨</div><div class="task-text"><strong>UI mobile-optimized</strong> — Adaptação de todas as telas para toque</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">⚡</div><div class="task-text"><strong>Performance mobile</strong> — Lighthouse > 90, carregamento < 2s em 4G</div><div class="task-pts">3 pts</div></div>
+              <div class="deliverable-item" style="margin-top:16px"><strong>✅ App mobile</strong> — PWA instalável com câmera e push</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sprint-card">
+        <div class="sprint-header" onclick="toggleSprint(this)">
+          <div class="sprint-num" style="background:var(--green-bg);color:var(--green)">S12</div>
+          <div class="sprint-title"><strong>Go-Live Completo + Desligamento Syonet</strong><span>Sem 23–24 · Dez 02 – Dez 15</span></div>
+          <div class="sprint-meta"><div class="sprint-meta-item">📦 30 pts</div></div>
+          <span class="sprint-chevron">▾</span>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-cols">
+            <div class="sprint-col">
+              <h5>Go-Live</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🔄</div><div class="task-text"><strong>Migração completa Syonet</strong> — Importação total da base de clientes e histórico</div><div class="task-pts">8 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🗑</div><div class="task-text"><strong>Desligamento Syonet</strong> — Corte de acesso + período de convivência paralela (1 sem)</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--purple-light);color:var(--purple)">🧪</div><div class="task-text"><strong>Smoke tests em prod</strong> — Validação de todos os fluxos com dados reais</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--blue-bg);color:var(--blue)">📊</div><div class="task-text"><strong>Monitoramento reforçado</strong> — Dashboards de saúde, alertas, plantão técnico</div><div class="task-pts">3 pts</div></div>
+            </div>
+            <div class="sprint-col">
+              <h5>Documentação & Entrega</h5>
+              <div class="task-item"><div class="task-icon" style="background:var(--yellow-light);color:var(--yellow)">📚</div><div class="task-text"><strong>Documentação técnica</strong> — Arquitetura, APIs, runbooks, disaster recovery</div><div class="task-pts">5 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--orange-light);color:var(--orange)">📖</div><div class="task-text"><strong>Manual do usuário</strong> — Guia completo com screenshots para vendedores e gestores</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--green-light);color:var(--green)">🎓</div><div class="task-text"><strong>Treinamento final</strong> — Sessão presencial em cada filial</div><div class="task-pts">3 pts</div></div>
+              <div class="task-item"><div class="task-icon" style="background:var(--red-light);color:var(--red)">🤝</div><div class="task-text"><strong>Handover</strong> — Transferência de conhecimento para equipe interna de TI</div><div class="task-pts">2 pts</div></div>
+
+              <h5 style="margin-top:16px">Entregáveis</h5>
+              <div class="deliverable-item"><strong>🚀 GO-LIVE COMPLETO</strong> — Interface Única é o único sistema do vendedor</div>
+              <div class="deliverable-item"><strong>🗑 Syonet desligado</strong> — 3 sistemas eliminados no total</div>
+              <div class="deliverable-item"><strong>📚 Documentação completa</strong> — Técnica + usuário + runbooks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CRONOGRAMA ═══ -->
+<div class="section" id="gantt">
+  <h2 style="font-size:18px;font-weight:700;margin-bottom:6px">Cronograma Visual</h2>
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px">Visão consolidada das 24 semanas de desenvolvimento.</p>
+
+  <div class="gantt" id="gantt-container">
+    <table class="gantt-table">
+      <thead>
+        <tr>
+          <th>Entrega</th>
+          <th colspan="2">Jul</th><th colspan="2">Jul</th><th colspan="2">Ago</th>
+          <th colspan="2">Ago</th><th colspan="2">Set</th><th colspan="2">Set</th>
+          <th colspan="2">Out</th><th colspan="2">Out</th><th colspan="2">Nov</th>
+          <th colspan="2">Nov</th><th colspan="2">Dez</th><th colspan="2">Dez</th>
+        </tr>
+        <tr>
+          <th></th>
+          <th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th>
+          <th>S7</th><th>S8</th><th>S9</th><th>S10</th><th>S11</th><th>S12</th>
+          <th>S13</th><th>S14</th><th>S15</th><th>S16</th><th>S17</th><th>S18</th>
+          <th>S19</th><th>S20</th><th>S21</th><th>S22</th><th>S23</th><th>S24</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Infraestrutura</td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--red);width:100%"></div></td>
+          <td colspan="22"></td>
+        </tr>
+        <tr>
+          <td>Cadastro Unificado</td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--red);width:100%"></div></td>
+          <td colspan="22"></td>
+        </tr>
+        <tr>
+          <td>Catálogo + Proposta</td>
+          <td colspan="2"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--red);width:100%"></div></td>
+          <td colspan="20"></td>
+        </tr>
+        <tr>
+          <td>API Linx</td>
+          <td colspan="2"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--red);width:100%"></div></td>
+          <td colspan="20"></td>
+        </tr>
+        <tr>
+          <td>Integração Fandi</td>
+          <td colspan="4"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--red);width:100%"></div></td>
+          <td colspan="18"></td>
+        </tr>
+        <tr>
+          <td style="font-weight:800;color:var(--red)">🚀 MVP</td>
+          <td colspan="5"></td>
+          <td><div class="gantt-milestone"></div></td>
+          <td colspan="18"></td>
+        </tr>
+        <tr>
+          <td>Pipeline 8 etapas</td>
+          <td colspan="6"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--blue);width:100%"></div></td>
+          <td colspan="16"></td>
+        </tr>
+        <tr>
+          <td>Pagamentos + Seminovos</td>
+          <td colspan="8"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--blue);width:100%"></div></td>
+          <td colspan="14"></td>
+        </tr>
+        <tr>
+          <td>5 Fluxos de Venda</td>
+          <td colspan="10"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--blue);width:100%"></div></td>
+          <td colspan="12"></td>
+        </tr>
+        <tr>
+          <td style="font-weight:800;color:var(--blue)">🚀 Release 2</td>
+          <td colspan="11"></td>
+          <td><div class="gantt-milestone" style="background:var(--blue);box-shadow:0 0 0 2px var(--blue)"></div></td>
+          <td colspan="12"></td>
+        </tr>
+        <tr>
+          <td>Holmes (Workflows)</td>
+          <td colspan="12"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--purple);width:100%"></div></td>
+          <td colspan="10"></td>
+        </tr>
+        <tr>
+          <td>IHS + Sigma</td>
+          <td colspan="14"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--purple);width:100%"></div></td>
+          <td colspan="8"></td>
+        </tr>
+        <tr>
+          <td>Dashboard Gerencial</td>
+          <td colspan="16"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--purple);width:100%"></div></td>
+          <td colspan="6"></td>
+        </tr>
+        <tr>
+          <td style="font-weight:800;color:var(--purple)">🚀 Release 3</td>
+          <td colspan="17"></td>
+          <td><div class="gantt-milestone" style="background:var(--purple);box-shadow:0 0 0 2px var(--purple)"></div></td>
+          <td colspan="6"></td>
+        </tr>
+        <tr>
+          <td>Multi-filial</td>
+          <td colspan="18"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--green);width:100%"></div></td>
+          <td colspan="4"></td>
+        </tr>
+        <tr>
+          <td>Mobile / PWA</td>
+          <td colspan="20"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--green);width:100%"></div></td>
+          <td colspan="2"></td>
+        </tr>
+        <tr>
+          <td>Go-Live + Deslig. Syonet</td>
+          <td colspan="22"></td>
+          <td colspan="2"><div class="gantt-bar" style="background:var(--green);width:100%"></div></td>
+        </tr>
+        <tr>
+          <td style="font-weight:800;color:var(--green)">🚀 GO-LIVE</td>
+          <td colspan="23"></td>
+          <td><div class="gantt-milestone" style="background:var(--green);box-shadow:0 0 0 2px var(--green)"></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:flex;gap:24px;justify-content:center;margin-top:16px;font-size:11px;color:var(--text-muted)">
+    <span><span style="display:inline-block;width:12px;height:12px;background:var(--red);border-radius:2px;vertical-align:middle;margin-right:4px"></span> MVP</span>
+    <span><span style="display:inline-block;width:12px;height:12px;background:var(--blue);border-radius:2px;vertical-align:middle;margin-right:4px"></span> Pipeline</span>
+    <span><span style="display:inline-block;width:12px;height:12px;background:var(--purple);border-radius:2px;vertical-align:middle;margin-right:4px"></span> Integrações</span>
+    <span><span style="display:inline-block;width:12px;height:12px;background:var(--green);border-radius:2px;vertical-align:middle;margin-right:4px"></span> Escala</span>
+    <span><span style="display:inline-block;width:14px;height:14px;background:var(--red);border-radius:50%;vertical-align:middle;margin-right:4px"></span> Milestone</span>
+  </div>
+</div>
+
+
+</div>
+
+<!-- Footer -->
+<div style="text-align:center;padding:32px;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border)">
+  Solfy · Grupo Linhares Honda · Roadmap v1.0 · Junho 2026
+</div>
+
+<script>
+let currentMode = 'otimista';
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function toggleSprint(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.sprint-chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+/* ── Timeline data ── */
+const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+function getSprintDates(mode) {
+  const wps = mode === 'otimista' ? 2 : 3;
+  const start = new Date(2026, 6, 1);
+  const dates = [];
+  for (let s = 0; s < 12; s++) {
+    const d1 = new Date(start); d1.setDate(d1.getDate() + s * wps * 7);
+    const d2 = new Date(d1);    d2.setDate(d2.getDate() + wps * 7 - 1);
+    const semS = s * wps + 1, semE = (s + 1) * wps;
+    const fmt = d => MESES[d.getMonth()] + ' ' + String(d.getDate()).padStart(2,'0');
+    dates.push('Sem ' + semS + '–' + semE + ' · ' + fmt(d1) + ' – ' + fmt(d2));
+  }
+  return dates;
+}
+
+function getPhaseWeeks(mode) {
+  const w = mode === 'otimista' ? 2 : 3;
+  return [
+    'Semanas 1–' + (3*w),
+    'Semanas ' + (3*w+1) + '–' + (6*w),
+    'Semanas ' + (6*w+1) + '–' + (9*w),
+    'Semanas ' + (9*w+1) + '–' + (12*w)
+  ];
+}
+
+/* ── Gantt builder ── */
+const ganttRows = [
+  {l:'Infraestrutura',s:1,c:'var(--red)'},
+  {l:'Cadastro Unificado',s:1,c:'var(--red)'},
+  {l:'Catálogo + Proposta',s:2,c:'var(--red)'},
+  {l:'API Linx',s:2,c:'var(--red)'},
+  {l:'Integração Fandi',s:3,c:'var(--red)'},
+  {l:'🚀 MVP',m:3,c:'var(--red)'},
+  {l:'Pipeline 8 etapas',s:4,c:'var(--blue)'},
+  {l:'Pagamentos + Seminovos',s:5,c:'var(--blue)'},
+  {l:'5 Fluxos de Venda',s:6,c:'var(--blue)'},
+  {l:'🚀 Release 2',m:6,c:'var(--blue)'},
+  {l:'Holmes (Workflows)',s:7,c:'var(--purple)'},
+  {l:'IHS + Sigma',s:8,c:'var(--purple)'},
+  {l:'Dashboard Gerencial',s:9,c:'var(--purple)'},
+  {l:'🚀 Release 3',m:9,c:'var(--purple)'},
+  {l:'Multi-filial',s:10,c:'var(--green)'},
+  {l:'Mobile / PWA',s:11,c:'var(--green)'},
+  {l:'Go-Live + Deslig. Syonet',s:12,c:'var(--green)'},
+  {l:'🚀 GO-LIVE',m:12,c:'var(--green)'}
+];
+
+function buildGantt(mode) {
+  const wps = mode === 'otimista' ? 2 : 3;
+  const tw = 12 * wps;
+  const start = new Date(2026, 6, 1);
+
+  // Month headers
+  const months = [];
+  let cm = -1;
+  for (let w = 0; w < tw; w++) {
+    const d = new Date(start); d.setDate(d.getDate() + w * 7);
+    const mi = d.getMonth();
+    if (mi !== cm) { months.push({n:MESES[mi],c:0}); cm = mi; }
+    months[months.length-1].c++;
+  }
+
+  let h = '<table class="gantt-table" style="min-width:'+(tw<=24?900:1300)+'px"><thead><tr><th>Entrega</th>';
+  months.forEach(m => { h += '<th colspan="'+m.c+'">'+m.n+'</th>'; });
+  h += '</tr><tr><th></th>';
+  for (let w = 1; w <= tw; w++) h += '<th>S'+w+'</th>';
+  h += '</tr></thead><tbody>';
+
+  ganttRows.forEach(r => {
+    h += '<tr>';
+    if (r.m !== undefined) {
+      // milestone row
+      const wp = r.m * wps;
+      h += '<td style="font-weight:800;color:'+r.c+'">'+r.l+'</td>';
+      for (let w = 1; w <= tw; w++) {
+        if (w === wp) h += '<td><div class="gantt-milestone" style="background:'+r.c+';box-shadow:0 0 0 2px '+r.c+'"></div></td>';
+        else h += '<td></td>';
+      }
+    } else {
+      // bar row
+      const bs = (r.s - 1) * wps + 1;
+      h += '<td>'+r.l+'</td>';
+      if (bs > 1) h += '<td colspan="'+(bs-1)+'"></td>';
+      h += '<td colspan="'+wps+'"><div class="gantt-bar" style="background:'+r.c+';width:100%"></div></td>';
+      const rem = tw - (bs + wps - 1);
+      if (rem > 0) h += '<td colspan="'+rem+'"></td>';
+    }
+    h += '</tr>';
+  });
+  h += '</tbody></table>';
+
+  document.getElementById('gantt-container').innerHTML = h;
+}
+
+/* ── Mode switch ── */
+function setMode(mode, btn) {
+  if (mode === currentMode) return;
+  currentMode = mode;
+
+  // Toggle pills
+  document.querySelectorAll('.toggle-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+
+  const wps = mode === 'otimista' ? 2 : 3;
+  const totalW = 12 * wps;
+  const relW = mode === 'otimista' ? '6 sem' : '9 sem';
+
+  // Hero stats
+  const heroVals = document.querySelectorAll('.hero-stat-val');
+  heroVals[1].textContent = totalW; // semanas
+
+  // Toggle hint
+  document.querySelector('.toggle-hint').textContent = mode === 'otimista'
+    ? 'Otimista: sprints de 2 semanas (24 sem total) · Realista: sprints de 3 semanas (36 sem total)'
+    : 'Realista: sprints de 3 semanas (36 sem total) · Otimista: sprints de 2 semanas (24 sem total)';
+
+  // Visão Geral metric cards
+  document.querySelectorAll('#visao .metric-card .value').forEach(el => {
+    if (el.textContent.includes('sem')) el.textContent = relW;
+  });
+
+  // MVP subtitle
+  const mvpPs = document.querySelectorAll('#mvp > p');
+  if (mvpPs[1]) {
+    mvpPs[1].textContent = 'Sprints 1–3 · ' + (wps*3) + ' semanas · Release em produção ao final';
+    mvpPs[1].style.color = 'var(--text-muted)';
+    mvpPs[1].style.fontSize = '12px';
+    mvpPs[1].style.marginBottom = '24px';
+  }
+
+  // Sprints section subtitle
+  const sprintP = document.querySelector('#sprints > p');
+  if (sprintP) sprintP.textContent = '12 sprints de ' + wps + ' semanas cada, organizados em 4 releases. Clique em cada sprint para ver o detalhamento.';
+
+  // Sprint dates
+  const dates = getSprintDates(mode);
+  document.querySelectorAll('.sprint-title span').forEach((span, i) => {
+    if (i < dates.length) span.textContent = dates[i];
+  });
+
+  // Phase label tags
+  const weeks = getPhaseWeeks(mode);
+  document.querySelectorAll('.phase-label .tag').forEach((tag, i) => {
+    if (i < weeks.length) tag.textContent = weeks[i];
+  });
+
+  // Sprint points (50% more capacity per sprint in realistic → same points, more time)
+  // Points stay the same — scope doesn't change, only timeline
+
+  // Gantt subtitle
+  const ganttP = document.querySelector('#gantt > p');
+  if (ganttP) ganttP.textContent = 'Visão consolidada das ' + totalW + ' semanas de desenvolvimento.';
+
+  // Rebuild Gantt
+  buildGantt(mode);
+}
+
+/* ── Init ── */
+buildGantt('otimista');
+</script>
+
+</body>
+</html>

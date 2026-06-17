@@ -1,0 +1,3186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matriz de Requisitos — Grupo Linhares</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --white: #ffffff;
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-hover: #f5f5f5;
+    --border: #e8e8e8;
+    --border-light: #f0f0f0;
+    --text: #1a1a1a;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --red: #E31B23;
+    --red-light: #fff1f1;
+    --red-hover: #cc1720;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --yellow: #ca8a04;
+    --yellow-bg: #fefce8;
+    --orange: #ea580c;
+    --orange-bg: #fff7ed;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --gray-bg: #f4f4f5;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 24px calc(max(64px, (100% - 1200px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: center; gap: 20px; }
+  .logo-mark {
+    width: 4px;
+    height: 32px;
+    background: var(--red);
+    border-radius: 2px;
+    transform: skewX(-12deg);
+  }
+  .header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .header h1 span { color: var(--text-muted); font-weight: 400; }
+  .header-right { display: flex; gap: 8px; align-items: center; }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+  }
+  .tag-draft { background: var(--yellow-bg); color: var(--yellow); }
+  .tag-v { background: var(--gray-bg); color: var(--text-secondary); }
+
+  /* ── Nav ── */
+  .nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 calc(max(64px, (100% - 1200px) / 2));
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-btn {
+    padding: 14px 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  /* ── Stats ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat {
+    background: var(--white);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+  .stat .lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+  .num-red { color: var(--red); }
+  .num-dark { color: var(--text); }
+
+  /* ── Content ── */
+  .content { max-width: 1200px; margin: 0 auto; padding: 32px 64px; }
+
+  .section { display: none; animation: fadeUp 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── Cards ── */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: box-shadow 0.15s;
+  }
+  .card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .svg-hover-card { transition: all 0.2s; }
+  a:hover .svg-hover-card { filter: drop-shadow(0 4px 12px rgba(227,27,35,0.25)); stroke-width:2; }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+  .card-accent { border-left: 3px solid var(--red); }
+
+  /* ── Tables ── */
+  .tbl-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    background: var(--bg);
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+    color: var(--text-secondary);
+  }
+  tbody td strong { color: var(--text); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-hover); }
+
+  /* ── Chips ── */
+  .c {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .c-crit { background: #fef2f2; color: #dc2626; }
+  .c-high { background: #fff7ed; color: #ea580c; }
+  .c-med  { background: #fefce8; color: #ca8a04; }
+  .c-low  { background: #f0fdf4; color: #16a34a; }
+  .c-yes  { background: #f0fdf4; color: #16a34a; }
+  .c-part { background: #fefce8; color: #ca8a04; }
+  .c-no   { background: #fef2f2; color: #dc2626; }
+  .c-tbd  { background: #f4f4f5; color: #999; }
+  .c-na   { background: #f9f9f9; color: #ccc; }
+  .c-red  { background: var(--red-light); color: var(--red); }
+
+  /* ── Flow steps ── */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .step {
+    padding: 4px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .arr { color: var(--text-muted); font-size: 11px; }
+
+  /* ── System cards ── */
+  .sys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .sys-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .sys-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .sys-card .role { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .sys-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+  .sys-tag {
+    padding: 2px 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .sys-meta { font-size: 11px; color: var(--text-muted); line-height: 1.8; }
+  .sys-note { font-size: 11px; margin-top: 6px; padding: 4px 8px; border-radius: 4px; }
+  .sys-note-ok { background: #f0fdf4; color: #16a34a; }
+  .sys-note-warn { background: #fefce8; color: #ca8a04; }
+  .sys-note-err { background: #fef2f2; color: #dc2626; }
+
+  /* ── Filters ── */
+  .filters { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+  .fbtn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text-muted);
+    font-family: var(--font);
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .fbtn:hover { border-color: var(--red); color: var(--text); }
+  .fbtn.active { border-color: var(--red); background: var(--red-light); color: var(--red); }
+
+  /* ── Note ── */
+  .note {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .note b { color: var(--text); }
+
+  /* ── Resultado da Análise ── */
+  .ra-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .ra-tab { padding: 10px 16px; border: none; background: transparent; color: var(--text-muted); font-family: var(--font); font-size: 12px; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; }
+  .ra-tab:hover { color: var(--text); }
+  .ra-tab.active { color: var(--red); border-bottom-color: var(--red); }
+  .ra-panel { display: none; }
+  .ra-panel.active { display: block; }
+  .ra-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .ra-score-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+  .ra-score-card .ra-pct { font-size: 28px; font-weight: 700; letter-spacing: -1px; }
+  .ra-score-card .ra-sys { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .ra-score-card .ra-detail { font-size: 11px; color: var(--text-secondary); margin-top: 6px; }
+  .ra-bar { height: 4px; border-radius: 2px; background: var(--border-light); margin-top: 8px; overflow: hidden; }
+  .ra-bar-fill { height: 100%; border-radius: 2px; }
+  .ra-legend { display: flex; gap: 16px; margin-bottom: 16px; font-size: 12px; color: var(--text-secondary); }
+  .ra-legend span { display: flex; align-items: center; gap: 4px; }
+  .ra-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ra-tbl th { text-align: left; padding: 8px 12px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); font-weight: 600; background: var(--bg); }
+  .ra-tbl td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+  .ra-tbl td:first-child { color: var(--text); }
+  .ra-proc-hdr td { background: var(--bg); font-weight: 600; color: var(--text) !important; font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .ra-ev { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 32px 64px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 48px;
+  }
+  .footer-line {
+    width: 24px;
+    height: 3px;
+    background: var(--red);
+    border-radius: 2px;
+    margin: 0 auto 12px;
+    transform: skewX(-12deg);
+  }
+
+  /* ── Collapsible sections ── */
+  .collapsible {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .collapsible::after {
+    content: '−';
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    width: 24px;
+    text-align: center;
+  }
+  .collapsible.collapsed::after {
+    content: '+';
+  }
+  .collapsible-body {
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+    max-height: 5000px;
+    opacity: 1;
+  }
+  .collapsible-body.hidden {
+    max-height: 0;
+    opacity: 0;
+  }
+
+  /* ── Roadmap ── */
+  .rm-toggle { display:flex; gap:4px; }
+  .rm-toggle .fbtn.active { border-color:var(--red); background:var(--red-light); color:var(--red); font-weight:600; }
+  .rm-tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:24px; }
+  .rm-tab { padding:10px 20px; font-size:13px; font-weight:500; color:var(--text-muted); cursor:pointer; border:none; background:none; border-bottom:2px solid transparent; margin-bottom:-2px; transition:all .2s; }
+  .rm-tab:hover { color:var(--text-primary); }
+  .rm-tab.active { color:var(--red); border-bottom-color:var(--red); font-weight:600; }
+  .rm-panel { display:none; }
+  .rm-panel.active { display:block; }
+  .rm-hint { font-size:11px; color:var(--text-muted); margin-bottom:20px; }
+  .rm-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-bottom:24px; }
+  .rm-stat { background:var(--white); padding:16px 20px; text-align:center; }
+  .rm-stat .num { font-size:24px; font-weight:700; letter-spacing:-1px; }
+  .rm-stat .lbl { font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px; margin-top:2px; }
+  .rm-stat .sub { font-size:11px; color:var(--text-secondary); margin-top:4px; }
+  .rm-timeline { position:relative; padding-left:28px; }
+  .rm-timeline::before { content:''; position:absolute; left:9px; top:20px; bottom:20px; width:2px; background:var(--border); }
+  .rm-phase { margin-bottom:28px; position:relative; }
+  .rm-phase-dot { position:absolute; left:-28px; top:4px; width:16px; height:16px; border-radius:50%; border:3px solid var(--border); background:var(--white); z-index:1; }
+  .rm-phase-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+  .rm-phase-tag { padding:2px 8px; border-radius:10px; font-size:9px; font-weight:700; }
+  .rm-sprint { background:var(--white); border:1px solid var(--border); border-radius:8px; margin-bottom:8px; overflow:hidden; }
+  .rm-sprint-hdr { padding:12px 16px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:background 0.15s; }
+  .rm-sprint-hdr:hover { background:var(--surface-hover); }
+  .rm-sprint-num { width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; flex-shrink:0; }
+  .rm-sprint-title { flex:1; }
+  .rm-sprint-title strong { font-size:13px; font-weight:600; display:block; }
+  .rm-sprint-title span { font-size:11px; color:var(--text-muted); }
+  .rm-sprint-meta { font-size:11px; color:var(--text-muted); }
+  .rm-sprint-chevron { transition:transform 0.2s; color:var(--text-muted); font-size:12px; }
+  .rm-sprint-chevron.open { transform:rotate(180deg); }
+  .rm-sprint-body { padding:0 16px 16px; display:none; }
+  .rm-sprint-body.open { display:block; }
+  .rm-sprint-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .rm-sprint-cols h5 { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted); margin-bottom:8px; }
+  .rm-task { padding:6px 10px; background:var(--bg); border-radius:6px; margin-bottom:4px; font-size:11px; display:flex; align-items:flex-start; gap:6px; }
+  .rm-task strong { font-weight:600; color:var(--text); }
+  .rm-task .pts { font-size:10px; font-weight:600; color:var(--text-muted); white-space:nowrap; margin-left:auto; }
+  .rm-deliv { padding:6px 10px; border-left:3px solid var(--green); background:var(--green-bg); border-radius:0 6px 6px 0; margin-bottom:4px; font-size:11px; }
+  .rm-dep { padding:5px 8px; border-left:3px solid var(--yellow); background:var(--yellow-bg); border-radius:0 6px 6px 0; margin-bottom:4px; font-size:10px; color:var(--text-secondary); }
+  .rm-gantt { overflow-x:auto; margin:16px 0; }
+  .rm-gantt table { min-width:900px; }
+  .rm-gantt th { padding:6px 3px; font-size:8px; text-align:center; }
+  .rm-gantt th:first-child { text-align:left; padding-left:10px; min-width:160px; }
+  .rm-gantt td { padding:4px 3px; }
+  .rm-gantt td:first-child { font-size:11px; font-weight:600; padding-left:10px; }
+  .rm-gantt-bar { height:16px; border-radius:3px; }
+  .rm-gantt-ms { width:12px; height:12px; border-radius:50%; margin:0 auto; border:2px solid var(--white); }
+  @media (max-width:768px) {
+    .rm-stats { grid-template-columns:repeat(2,1fr); }
+    .rm-sprint-cols { grid-template-columns:1fr; }
+  }
+
+  /* ── Flip cards ── */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .flip-card {
+    perspective: 800px;
+    height: 220px;
+    cursor: pointer;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+  }
+  /* Satellite flip cards - match Interface Única width */
+  .arch-satellites {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 0;
+  }
+  .arch-satellites .flip-card {
+    height: 170px !important;
+    flex: 1 !important;
+  }
+  .arch-satellites .flip-card-inner {
+    height: 170px !important;
+  }
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-front, .flip-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    overflow: hidden;
+  }
+  .flip-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    border-left: 3px solid var(--red);
+  }
+  .flip-front svg { flex-shrink: 0; }
+  .flip-front-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .flip-front-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+    padding: 16px;
+    border-left: 3px solid var(--red);
+    overflow: hidden;
+  }
+  .flip-back-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .flip-back-item {
+    font-size: 11px;
+    color: var(--text-secondary);
+    padding: 3px 0;
+    padding-left: 10px;
+    border-left: 2px solid var(--border);
+    margin-bottom: 1px;
+  }
+  .flip-back-group {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 6px 0 2px;
+  }
+  .flip-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* ── Architecture diagram ── */
+  .arch-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+  }
+  .arch-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .arch-main {
+    flex: 1;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 24px;
+    border: 1px solid var(--border);
+  }
+  .arch-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .arch-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .arch-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .arch-body { padding-left: 4px; }
+  .arch-item-bold {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .arch-sub-items {
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+    margin: 8px 0 0;
+  }
+  .arch-item-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 3px 0;
+  }
+  .arch-arrows {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    flex-shrink: 0;
+  }
+  .arch-right {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .arch-card-erp, .arch-card-wf {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    flex: 1;
+  }
+  .arch-body-sm { padding-left: 4px; margin-top: 4px; }
+  .arch-satellites {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin-top: 24px;
+    padding: 0 16px;
+  }
+  .arch-sat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .arch-sat-arrow { margin-bottom: 6px; }
+  .arch-sat-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .arch-sat-label span { color: var(--text-muted); }
+  .arch-sat-spacer { flex: 1; }
+
+  /* ── Stat filter cards ── */
+  .stat-filters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .stat-filter {
+    background: var(--white);
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    font-family: var(--font);
+  }
+  .stat-filter:hover { background: var(--surface-hover); }
+  .stat-filter.active { background: var(--red-light); }
+  .stat-filter .sf-num {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--text);
+  }
+  .stat-filter.active .sf-num,
+  .stat-filter .sf-num.red { color: var(--red); }
+  .stat-filter .sf-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  /* ── Timeline ── */
+  .tl-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px 24px 20px;
+    overflow-x: auto;
+  }
+  .tl-inner {
+    min-width: 1100px;
+    position: relative;
+  }
+  /* The horizontal line */
+  .tl-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* tl-above height(36px) + padding-bottom(6px) + half of dot-wrap(11px) - half of track(1.5px) */
+    top: 52px;
+    height: 3px;
+    background: #1a1a1a;
+    border-radius: 1.5px;
+    z-index: 1;
+  }
+  /* Steps row */
+  .tl-steps {
+    display: flex;
+    position: relative;
+    z-index: 1;
+  }
+  .tl-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  /* Text ABOVE the line */
+  .tl-above {
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.35;
+    height: 36px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 6px 6px;
+  }
+  /* Dot ON the line */
+  .tl-dot-wrap {
+    width: 100%;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .tl-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2.5px #1a1a1a;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .tl-dot-main {
+    width: 24px;
+    height: 24px;
+    background: var(--white);
+    border: 5px solid #1a1a1a;
+    box-shadow: 0 0 0 3px #1a1a1a;
+  }
+  /* Title BELOW the dot */
+  .tl-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+    padding: 8px 6px 0;
+  }
+  .tl-title-main {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  /* Description below title */
+  .tl-below {
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.35;
+    padding: 3px 6px 0;
+    min-height: 26px;
+  }
+  /* Phase labels row */
+  .tl-phases {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    min-width: 1100px;
+  }
+  .tl-phase {
+    padding: 10px 0;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    text-align: center;
+  }
+  .tl-phase-com {
+    flex: 5;
+    background: #1a1a1a;
+    color: #fff;
+  }
+  .tl-phase-fat {
+    flex: 1.2;
+    background: #E31B23;
+    color: #fff;
+  }
+  .tl-phase-log {
+    flex: 3;
+    background: #555;
+    color: #fff;
+  }
+  .tl-phase-fin {
+    flex: 1;
+    background: #888;
+    color: #fff;
+  }
+
+  /* ── BPMN ── */
+  .bpmn-selector { display:flex; gap:6px; margin-bottom:20px; flex-wrap:wrap; }
+  .bpmn-selector .fbtn.active { border-color:var(--red); background:var(--red-light); color:var(--red); }
+  .bpmn-diagram { display:none; }
+  .bpmn-diagram.active { display:block; }
+  .pool {
+    background:var(--white);
+    border:2px solid #333;
+    border-radius:6px;
+    overflow:hidden;
+    margin-bottom:24px;
+  }
+  .pool-header {
+    background:#333;
+    color:#fff;
+    padding:8px 16px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.3px;
+  }
+  .pool-body { display:flex; flex-direction:column; }
+  .lane {
+    display:flex;
+    align-items:center;
+    border-bottom:1px dashed #ccc;
+    min-height:90px;
+    position:relative;
+  }
+  .lane:last-child { border-bottom:none; }
+  .lane-label {
+    width:110px;
+    min-width:110px;
+    padding:10px 12px;
+    font-size:11px;
+    font-weight:600;
+    color:var(--text-secondary);
+    text-align:center;
+    border-right:2px solid #333;
+    background:var(--bg);
+    align-self:stretch;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .lane-content {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 16px;
+    overflow-x:auto;
+    flex:1;
+  }
+  .bpmn-start {
+    width:28px; height:28px;
+    border-radius:50%;
+    border:2px solid #16a34a;
+    background:#f0fdf4;
+    flex-shrink:0;
+  }
+  .bpmn-end {
+    width:28px; height:28px;
+    border-radius:50%;
+    border:3px solid #dc2626;
+    background:#fef2f2;
+    flex-shrink:0;
+  }
+  .bpmn-task {
+    padding:8px 14px;
+    border:1.5px solid #999;
+    border-radius:8px;
+    background:var(--white);
+    font-size:11px;
+    color:var(--text);
+    white-space:nowrap;
+    flex-shrink:0;
+    max-width:180px;
+    white-space:normal;
+    text-align:center;
+    line-height:1.4;
+  }
+  .bpmn-task.pain { border-color:#dc2626; background:#fef2f2; }
+  .bpmn-task.system-crm { border-color:#ca8a04; background:#fefce8; }
+  .bpmn-task.system-erp { border-color:#2563eb; background:#eff6ff; }
+  .bpmn-task.system-fandi { border-color:#1a1a1a; background:#f4f4f5; }
+  .bpmn-task.system-pitom { border-color:#7c3aed; background:#f5f3ff; }
+  .bpmn-task.system-bussola { border-color:#16a34a; background:#f0fdf4; }
+  .bpmn-task.system-holmes { border-color:#0891b2; background:#ecfeff; }
+  .bpmn-task.subprocess {
+    border-width:2px;
+    border-style:double;
+    font-weight:600;
+  }
+  .bpmn-gw {
+    width:28px; height:28px;
+    border:2px solid #ca8a04;
+    background:#fefce8;
+    transform:rotate(45deg);
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .bpmn-gw span { transform:rotate(-45deg); font-size:10px; font-weight:700; }
+  .bpmn-arrow {
+    color:#999;
+    font-size:14px;
+    flex-shrink:0;
+  }
+  .bpmn-legend {
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    font-size:11px;
+    color:var(--text-muted);
+  }
+  .bpmn-legend-item { display:flex; align-items:center; gap:6px; }
+  .bpmn-legend-dot {
+    width:14px; height:14px;
+    border-radius:3px;
+    border:1.5px solid;
+    flex-shrink:0;
+  }
+
+  /* ── Export button ── */
+  .export-btn {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 16px; border-radius:6px; border:1px solid var(--border);
+    background:var(--white); color:var(--text); font-size:12px; font-weight:600;
+    cursor:pointer; transition:all .2s; margin-left:auto; flex-shrink:0;
+  }
+  .export-btn:hover { background:var(--red); color:#fff; border-color:var(--red); }
+  .export-btn:hover svg { stroke:#fff; }
+  .export-btn svg { transition: stroke .2s; }
+
+  @media (max-width: 768px) {
+    .header, .content, .footer { padding-left: 20px; padding-right: 20px; }
+    .nav { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo-mark"></div>
+    <h1>Matriz de Requisitos <span>/ Grupo Linhares</span></h1>
+  </div>
+  <div class="header-right">
+    <span class="tag tag-v">v1.0</span>
+    <span class="tag tag-draft">Em construção</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav" id="nav">
+  <button class="nav-btn active" onclick="go('visão')">Visão Geral</button>
+  <button class="nav-btn" onclick="go('requisitos')">Requisitos</button>
+  <button class="nav-btn" onclick="go('sistemas')">Sistemas Atuais</button>
+  <button class="nav-btn" onclick="go('aderência')">Aderência</button>
+  <button class="nav-btn" onclick="go('resultado')">Resultado da Análise</button>
+  <button class="nav-btn" onclick="go('recomendação')">Recomendação</button>
+  <button class="nav-btn" onclick="go('roadmap')">Roadmap</button>
+  <button class="export-btn" onclick="exportPDF()" title="Exportar matriz para PDF">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Exportar PDF
+  </button>
+</div>
+
+<div class="content">
+
+<!-- ═══ VISAO GERAL ═══ -->
+<div class="section active" id="visão">
+
+  <!-- Objetivo do projeto -->
+  <div class="section-title collapsible" onclick="toggleCollapse(this)">Objetivos do Projeto</div>
+  <div class="collapsible-body">
+
+  <div class="note" style="margin-bottom:32px">
+    <b>Automatizar a esteira de faturamento:</b> Criar uma arquitetura tecnológica unificada que conecte todos os sistemas da jornada comercial do Grupo Linhares — do cadastro do lead até a entrega do veículo — eliminando recadastros, processos manuais e fragmentação de dados.  </div>
+
+  <!-- Timeline da esteira -->
+  <div class="tl-wrap">
+    <div class="tl-inner">
+      <div class="tl-track"></div>
+      <div class="tl-steps">
+
+        <div class="tl-step">
+          <div class="tl-above">Digitalização e leitura automática eliminando digitação manual</div>
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-title">Captura de documentos (OCR)</div>
+          <div class="tl-below">Criação/atualização do cadastro do cliente</div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-above">Validação da forma de pagamento à vista</div>
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-title">Cadastro automático no Linx</div>
+          <div class="tl-below"></div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-above">Validação de margem e política interna</div>
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-title">Definição de meios de recebimento</div>
+          <div class="tl-below">Consolidação de condições comerciais e financeiras</div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-above">Emissão automática de Nota Fiscal</div>
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-title">Geração da proposta comercial</div>
+          <div class="tl-below"></div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-above">Análise de risco e conformidade financeira</div>
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-title">Aprovação gerencial</div>
+          <div class="tl-below"></div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-above">Emissão automática de Nota Fiscal</div>
+          <div class="tl-dot-wrap"><div class="tl-dot tl-dot-main"></div></div>
+          <div class="tl-title tl-title-main">Faturamento</div>
+          <div class="tl-below">Atualização do status do veículo</div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-above">Registro da entrada física na unidade</div>
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-title">Controle de estoque/trânsito</div>
+          <div class="tl-below"></div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-above">Execução conforme fluxo financeiro aprovado</div>
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-title">Pedido de pagamento CNH/CDC</div>
+          <div class="tl-below">Geração com coleta de assinatura do cliente</div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-above">Inclusão da documentação final no processo</div>
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-title">Emplacamento</div>
+          <div class="tl-below">Organização de data e horário com cliente</div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-above">Encerramento com validações completas</div>
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-title">Finalização da venda</div>
+          <div class="tl-below">Histórico consolidado</div>
+        </div>
+
+      </div>
+      <!-- Phase labels -->
+      <div class="tl-phases">
+        <div class="tl-phase tl-phase-com">Processo Comercial</div>
+        <div class="tl-phase tl-phase-fat">Faturamento</div>
+        <div class="tl-phase tl-phase-log">Logística e Entrega</div>
+        <div class="tl-phase tl-phase-fin">Finalização</div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /collapsible Objetivos -->
+
+  <!-- Diagnóstico -->
+  <div style="margin-top:40px">
+    <div class="section-title collapsible" onclick="toggleCollapse(this)">Diagnóstico</div>
+  </div>
+  <div class="collapsible-body">
+
+  <div class="note">
+    <b>Metodologia aplicada:</b> Mapeamento da jornada completa na unidade de Itapipoca, analisando todos os cenários de venda (à vista, financiamento, consórcio, com e sem veículo de entrada). A investigação priorizou a causa raiz dos problemas, não os efeitos visíveis — partindo da arquitetura tecnológica para entender por que a operação é lenta, redundante e frágil.
+  </div>
+
+  <!-- Números do diagnóstico -->
+  <div class="stats" style="border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:20px">
+    <div class="stat"><div class="num num-red">9</div><div class="lbl">Sistemas</div></div>
+    <div class="stat"><div class="num num-red">4x</div><div class="lbl">Recadastro do cliente</div></div>
+    <div class="stat"><div class="num num-red">20</div><div class="lbl">Etapas até faturar</div></div>
+    <div class="stat"><div class="num num-red">5</div><div class="lbl">Fluxos distintos</div></div>
+    <div class="stat"><div class="num num-red">70%</div><div class="lbl">Tempo em sistemas</div></div>
+    <div class="stat"><div class="num num-red">0</div><div class="lbl">Integrações entre sistemas</div></div>
+  </div>
+
+  <div class="cards">
+    <div class="card card-accent">
+      <h3>Fragmentação de sistemas</h3>
+      <p>O vendedor navega entre 5 a 6 plataformas por venda (SYONET, LINX, PITOM, FANDI, Holmes, Bússola), cada uma com login, interface e lógica próprios. Os sistemas não se comunicam — toda transferência de dados é manual.</p>
+    </div>
+    <div class="card card-accent">
+      <h3>Redundância de dados</h3>
+      <p>O mesmo cliente é cadastrado até 4 vezes em sistemas diferentes. O cadastro do CRM não contém os campos que o ERP exige, e muitos campos existem mas não são obrigatórios — gerando dados incompletos que travam o faturamento.</p>
+    </div>
+    <div class="card card-accent">
+      <h3>Retrabalho no faturamento</h3>
+      <p>A equipe de faturamento gasta mais tempo conferindo documentos do que emitindo notas fiscais. Qualquer pendência encontrada exige retorno ao fluxo comercial, ampliando o ciclo e gerando atrito entre áreas.</p>
+    </div>
+    <div class="card card-accent">
+      <h3>Documentação sem padrão</h3>
+      <p>Documentos chegam como fotos de celular via WhatsApp, PDFs por e-mail ou capturas de tela — sem validação automática de tipo, qualidade ou completude. Não há mecanismo que impeça o avanço do fluxo com documentação incompleta.</p>
+    </div>
+    <div class="card card-accent">
+      <h3>Ausência de visibilidade gerencial</h3>
+      <p>Não existe painel unificado de vendas, metas ou desempenho. Supervisores não acompanham o pipeline em tempo real. Cada filial pode operar com processos distintos, impossibilitando comparação e governança centralizada.</p>
+    </div>
+    <div class="card card-accent">
+      <h3>Problema raiz identificado</h3>
+      <p>Não é a quantidade de sistemas — é a <b>redundância na arquitetura</b> e a <b>natureza manual e repetitiva dos processos</b>. Aproximadamente 70% do tempo do vendedor é consumido alimentando sistemas internos, não vendendo.</p>
+    </div>
+  </div>
+
+  </div><!-- /collapsible Diagnóstico -->
+
+  <!-- Proposta de Evolução -->
+  <div style="margin-top:48px">
+    <div class="section-title collapsible" onclick="toggleCollapse(this)">Proposta de Evolução</div>
+  </div>
+  <div class="collapsible-body">
+
+  <div class="note" style="margin-bottom:20px">
+    <b>Arquitetura Proposta:</b> Três âncoras: <b>CRM</b> (leads e funil), <b>ERP</b> (banco mandatário) e <b>Workflow</b> (automações). Comunicação via API, sem trânsito manual entre sistemas.
+  </div>
+
+  <p style="margin-bottom:16px;font-size:12px;color:var(--text-muted)">Clique nos blocos para ver os processos que cada componente deve atender.</p>
+
+  <div class="arch-wrap">
+    <!-- Linha principal: Interface + Setas + ERP/Workflow -->
+    <div class="arch-row">
+
+      <!-- Interface Única (flip) -->
+      <div class="flip-card" style="flex:1;height:332px" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner" >
+          <div class="flip-front" style="border-radius:8px;background:var(--bg);border-left:3px solid var(--red);padding:24px;align-items:flex-start;justify-content:flex-start">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <div><div class="flip-front-title" style="text-align:left;font-size:16px">Interface Única</div><div class="flip-front-sub">trabalho de vendas</div></div>
+            </div>
+            <div class="flip-front-sub" style="margin-top:auto">Clique para ver processos</div>
+          </div>
+          <div class="flip-back" style="border-radius:8px;background:var(--white);padding:20px">
+            <div class="flip-back-title">Interface Única de Vendas</div>
+            <div class="flip-back-item">Captura de documentos (OCR)</div>
+            <div class="flip-back-item">Cadastro do lead / cliente</div>
+            <div class="flip-back-item">Visão de estoque</div>
+            <div class="flip-back-item">Definição de meios de recebimento</div>
+            <div class="flip-back-item">Geração da proposta comercial</div>
+            <div class="flip-back-item">Aprovação gerencial</div>
+            <div class="flip-back-item">Acompanhamento dos pedidos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Setas bidirecionais -->
+      <div class="arch-arrows">
+        <svg width="80" height="60" viewBox="0 0 80 60">
+          <line x1="5" y1="20" x2="70" y2="20" stroke="#1a1a1a" stroke-width="1.5"/>
+          <polygon points="70,16 78,20 70,24" fill="#1a1a1a"/>
+          <line x1="75" y1="42" x2="10" y2="42" stroke="#1a1a1a" stroke-width="1.5"/>
+          <polygon points="10,38 2,42 10,46" fill="#1a1a1a"/>
+        </svg>
+      </div>
+
+      <!-- ERP + Workflows (flip) -->
+      <div class="arch-right">
+        <div class="flip-card" style="flex:1;height:160px" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner" >
+            <div class="flip-front" style="border-radius:8px;background:var(--bg);border-left:3px solid var(--red);padding:20px;align-items:flex-start;justify-content:flex-start">
+              <div style="display:flex;align-items:center;gap:10px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <div class="flip-front-title" style="text-align:left;font-size:16px">ERP</div>
+              </div>
+              <div class="flip-front-sub" style="margin-top:8px">Clique para ver processos</div>
+            </div>
+            <div class="flip-back" style="border-radius:8px;background:var(--white);padding:16px">
+              <div class="flip-back-title">ERP (LINX)</div>
+              <div class="flip-back-item">Cadastro automático no Linx</div>
+              <div class="flip-back-item">Emissão de Nota Fiscal</div>
+              <div class="flip-back-item">Controle de estoque/trânsito</div>
+              <div class="flip-back-item">Financeiro e conciliação</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" style="flex:1;height:160px" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner" >
+            <div class="flip-front" style="border-radius:8px;background:var(--bg);border-left:3px solid var(--red);padding:20px;align-items:flex-start;justify-content:flex-start">
+              <div style="display:flex;align-items:center;gap:10px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                <div class="flip-front-title" style="text-align:left;font-size:16px">Workflows</div>
+              </div>
+              <div class="flip-front-sub" style="margin-top:8px">Clique para ver processos</div>
+            </div>
+            <div class="flip-back" style="border-radius:8px;background:var(--white);padding:16px">
+              <div class="flip-back-title">Workflows</div>
+              <div class="flip-back-item">Aprovações gerenciais</div>
+              <div class="flip-back-item">Pedido de pagamento CNH/CDC</div>
+              <div class="flip-back-item">Emplacamento</div>
+              <div class="flip-back-item">Finalização da venda</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Integrações -->
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:20px;margin-top:16px">
+      <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="1.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        Integrações
+      </div>
+      <div class="arch-satellites">
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front" style="border-radius:8px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--red);padding:16px;flex-direction:column;gap:6px">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+              <div style="font-size:12px;font-weight:600;color:var(--text);text-align:center;line-height:1.3">FANDI</div>
+              <div style="font-size:10px;color:var(--text-muted);text-align:center">Financiamentos</div>
+            </div>
+            <div class="flip-back" style="border-radius:8px;background:var(--white);padding:14px">
+              <div class="flip-back-title" style="font-size:11px">FANDI</div>
+              <div class="flip-back-item" style="font-size:10px">Simulação de financiamento</div>
+              <div class="flip-back-item" style="font-size:10px">Análise de risco e conformidade</div>
+              <div class="flip-back-item" style="font-size:10px">Score e aprovação de crédito</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front" style="border-radius:8px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--red);padding:16px;flex-direction:column;gap:6px">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <div style="font-size:12px;font-weight:600;color:var(--text);text-align:center;line-height:1.3">Usados</div>
+              <div style="font-size:10px;color:var(--text-muted);text-align:center">Avaliação</div>
+            </div>
+            <div class="flip-back" style="border-radius:8px;background:var(--white);padding:14px">
+              <div class="flip-back-title" style="font-size:11px">Usados</div>
+              <div class="flip-back-item" style="font-size:10px">Avaliação do veículo de entrada</div>
+              <div class="flip-back-item" style="font-size:10px">Precificação do seminovo</div>
+              <div class="flip-back-item" style="font-size:10px">Documentação e transferência</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front" style="border-radius:8px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--red);padding:16px;flex-direction:column;gap:6px">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <div style="font-size:12px;font-weight:600;color:var(--text);text-align:center;line-height:1.3">IHS</div>
+              <div style="font-size:10px;color:var(--text-muted);text-align:center">Consórcio</div>
+            </div>
+            <div class="flip-back" style="border-radius:8px;background:var(--white);padding:14px">
+              <div class="flip-back-title" style="font-size:11px">IHS / SIGMA</div>
+              <div class="flip-back-item" style="font-size:10px">Proposta de consórcio</div>
+              <div class="flip-back-item" style="font-size:10px">Acompanhamento de cotas</div>
+              <div class="flip-back-item" style="font-size:10px">Parcelas e contemplação</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front" style="border-radius:8px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--red);padding:16px;flex-direction:column;gap:6px">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0120 10.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div style="font-size:12px;font-weight:600;color:var(--text);text-align:center;line-height:1.3">Rastreamento</div>
+              <div style="font-size:10px;color:var(--text-muted);text-align:center">Logística</div>
+            </div>
+            <div class="flip-back" style="border-radius:8px;background:var(--white);padding:14px">
+              <div class="flip-back-title" style="font-size:11px">Rastreamento</div>
+              <div class="flip-back-item" style="font-size:10px">Controle de trânsito</div>
+              <div class="flip-back-item" style="font-size:10px">Status de emplacamento</div>
+              <div class="flip-back-item" style="font-size:10px">Acompanhamento de entrega</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  </div><!-- /collapsible Proposta -->
+
+</div>
+
+<!-- ═══ SISTEMAS ═══ -->
+<div class="section" id="sistemas">
+  <div class="section-title">Sistemas Atuais na Arquitetura Proposta</div>
+
+  <div class="note">
+    <b>Mapeamento:</b> Cada sistema atual foi posicionado dentro do bloco da arquitetura proposta onde ele se encaixa. O quadrante abaixo avalia cada sistema em dois eixos: cobertura dos requisitos definidos (eixo X) e maturidade tecnológica para integração (eixo Y).
+  </div>
+
+  <!-- Quadrante da Arquitetura -->
+  <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:24px;margin-bottom:32px">
+    <div style="position:relative;width:100%;max-width:750px;margin:0 auto">
+      <svg viewBox="0 0 750 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:Inter,sans-serif">
+
+        <!-- Quadrantes -->
+        <rect x="50" y="10" width="340" height="230" rx="6" fill="#fafafa" stroke="#e8e8e8"/>
+        <rect x="390" y="10" width="340" height="230" rx="6" fill="#f0fdf4" stroke="#e8e8e8"/>
+        <rect x="50" y="240" width="340" height="230" rx="6" fill="#fff7ed" stroke="#e8e8e8"/>
+        <rect x="390" y="240" width="340" height="230" rx="6" fill="#fafafa" stroke="#e8e8e8"/>
+
+        <!-- Labels dos quadrantes -->
+        <rect x="60" y="16" width="180" height="24" rx="4" fill="#1a1a1a"/>
+        <text x="150" y="32" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">INTERFACE ÚNICA DE VENDAS</text>
+
+        <rect x="400" y="16" width="60" height="24" rx="4" fill="#1a1a1a"/>
+        <text x="430" y="32" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">ERP</text>
+
+        <rect x="60" y="246" width="110" height="24" rx="4" fill="#1a1a1a"/>
+        <text x="115" y="262" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">INTEGRAÇÕES</text>
+
+        <rect x="400" y="246" width="100" height="24" rx="4" fill="#1a1a1a"/>
+        <text x="450" y="262" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">WORKFLOWS</text>
+
+        <!-- Badges de capacidade -->
+        <!-- Interface Única: 1 solução -->
+        <rect x="280" y="16" width="100" height="22" rx="11" fill="#E31B23" opacity="0.1"/>
+        <rect x="280" y="16" width="100" height="22" rx="11" fill="none" stroke="#E31B23" stroke-width="1" opacity="0.4"/>
+        <text x="330" y="31" text-anchor="middle" fill="#E31B23" font-size="9" font-weight="600">1 solução</text>
+
+        <!-- ERP: 1 solução -->
+        <rect x="530" y="16" width="100" height="22" rx="11" fill="#E31B23" opacity="0.1"/>
+        <rect x="530" y="16" width="100" height="22" rx="11" fill="none" stroke="#E31B23" stroke-width="1" opacity="0.4"/>
+        <text x="580" y="31" text-anchor="middle" fill="#E31B23" font-size="9" font-weight="600">1 solução</text>
+
+        <!-- Integrações: N soluções -->
+        <rect x="280" y="246" width="100" height="22" rx="11" fill="#16a34a" opacity="0.1"/>
+        <rect x="280" y="246" width="100" height="22" rx="11" fill="none" stroke="#16a34a" stroke-width="1" opacity="0.4"/>
+        <text x="330" y="261" text-anchor="middle" fill="#16a34a" font-size="9" font-weight="600">N soluções</text>
+
+        <!-- Workflows: N soluções -->
+        <rect x="560" y="246" width="100" height="22" rx="11" fill="#16a34a" opacity="0.1"/>
+        <rect x="560" y="246" width="100" height="22" rx="11" fill="none" stroke="#16a34a" stroke-width="1" opacity="0.4"/>
+        <text x="610" y="261" text-anchor="middle" fill="#16a34a" font-size="9" font-weight="600">N soluções</text>
+
+        <!-- Divisórias -->
+        <line x1="390" y1="10" x2="390" y2="470" stroke="#ddd" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="50" y1="240" x2="730" y2="240" stroke="#ddd" stroke-width="1" stroke-dasharray="4,4"/>
+
+        <!-- ═══ QUADRANTE: INTERFACE ÚNICA ═══ -->
+        <!-- SYONET - A analisar -->
+        <circle cx="150" cy="90" r="28" fill="#999" opacity="0.08"/>
+        <circle cx="150" cy="90" r="16" fill="#999" opacity="0.7"/>
+        <text x="150" y="94" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">SYONET</text>
+
+        <!-- PITOM - A analisar -->
+        <circle cx="280" cy="130" r="24" fill="#999" opacity="0.08"/>
+        <circle cx="280" cy="130" r="14" fill="#999" opacity="0.7"/>
+        <text x="280" y="134" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">PITOM</text>
+
+        <!-- BÚSSOLA - A analisar -->
+        <circle cx="200" cy="180" r="26" fill="#999" opacity="0.08"/>
+        <circle cx="200" cy="180" r="15" fill="#999" opacity="0.7"/>
+        <text x="200" y="183" text-anchor="middle" fill="#fff" font-size="6" font-weight="700">BÚSSOLA</text>
+
+        <!-- SIGMA - A analisar -->
+        <circle cx="340" cy="80" r="20" fill="#999" opacity="0.08"/>
+        <circle cx="340" cy="80" r="12" fill="#999" opacity="0.7"/>
+        <text x="340" y="84" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">SIGMA</text>
+
+        <!-- ═══ QUADRANTE: ERP ═══ -->
+        <!-- LINX - Protagonista -->
+        <circle cx="550" cy="120" r="40" fill="#16a34a" opacity="0.1"/>
+        <circle cx="550" cy="120" r="22" fill="#16a34a" opacity="0.85"/>
+        <text x="550" y="124" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">LINX</text>
+
+        <!-- ═══ QUADRANTE: INTEGRAÇÕES ═══ -->
+        <!-- FANDI - Relevante -->
+        <circle cx="150" cy="340" r="28" fill="#ca8a04" opacity="0.1"/>
+        <circle cx="150" cy="340" r="16" fill="#ca8a04" opacity="0.8"/>
+        <text x="150" y="344" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">FANDI</text>
+
+        <!-- IHS - Protagonista -->
+        <circle cx="300" cy="350" r="24" fill="#16a34a" opacity="0.1"/>
+        <circle cx="300" cy="350" r="14" fill="#16a34a" opacity="0.85"/>
+        <text x="300" y="354" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">IHS</text>
+
+        <!-- ═══ QUADRANTE: WORKFLOWS ═══ -->
+        <!-- HOLMES - Relevante -->
+        <circle cx="550" cy="360" r="28" fill="#ca8a04" opacity="0.1"/>
+        <circle cx="550" cy="360" r="16" fill="#ca8a04" opacity="0.8"/>
+        <text x="550" y="363" text-anchor="middle" fill="#fff" font-size="6" font-weight="700">VIA NUV.</text>
+
+      </svg>
+
+      <!-- Legenda -->
+      <div style="display:flex;gap:24px;justify-content:center;margin-top:16px;font-size:12px;color:var(--text-secondary)">
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:50%;background:#16a34a"></div> Protagonista</div>
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:50%;background:#ca8a04"></div> Relevante</div>
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:14px;border-radius:50%;background:#999"></div> A analisar</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Interface Única -->
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="border-left:3px solid var(--red);padding-left:12px">Interface Única de Vendas</div>
+  <div class="collapsible-body">
+    <div class="sys-grid" style="margin-top:12px">
+      <div class="sys-card">
+        <h3>SYONET</h3>
+        <div class="role">CRM / Gestão de Leads</div>
+        <div class="sys-tags">
+          <span class="sys-tag">Cadastro de lead</span>
+          <span class="sys-tag">Cadência</span>
+          <span class="sys-tag">Negociação</span>
+          <span class="sys-tag">Follow-up</span>
+        </div>
+        <div class="sys-meta">SaaS · Todos os fluxos · API: A verificar</div>
+        <div class="sys-note sys-note-warn">Limitações de customização reportadas</div>
+      </div>
+      <div class="sys-card">
+        <h3>PITOM</h3>
+        <div class="role">Geração de Propostas</div>
+        <div class="sys-tags">
+          <span class="sys-tag">Proposta comercial</span>
+          <span class="sys-tag">Cadastro</span>
+        </div>
+        <div class="sys-meta">A verificar · À vista, Financiamento · API: A verificar</div>
+      </div>
+      <div class="sys-card">
+        <h3>BÚSSOLA</h3>
+        <div class="role">Seminovos / Estoque</div>
+        <div class="sys-tags">
+          <span class="sys-tag">Avaliação de usados</span>
+          <span class="sys-tag">Visão de estoque</span>
+          <span class="sys-tag">Negociação</span>
+        </div>
+        <div class="sys-meta">SaaS · À vista, Consórcio, Seminovos · API: A verificar</div>
+        <div class="sys-note sys-note-warn">Customizável, mas cria redundância de dados</div>
+      </div>
+      <div class="sys-card">
+        <h3>SIGMA</h3>
+        <div class="role">Consórcio</div>
+        <div class="sys-tags"><span class="sys-tag">Gestão de consórcio</span></div>
+        <div class="sys-meta">Específico · Consórcio · API: A verificar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERP -->
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="margin-top:32px;border-left:3px solid var(--red);padding-left:12px">ERP</div>
+  <div class="collapsible-body">
+    <div class="sys-grid" style="margin-top:12px">
+      <div class="sys-card">
+        <h3>LINX (DMS/ERP)</h3>
+        <div class="role">ERP / Faturamento / Estoque</div>
+        <div class="sys-tags">
+          <span class="sys-tag">Proposta</span>
+          <span class="sys-tag">Faturamento</span>
+          <span class="sys-tag">Estoque</span>
+          <span class="sys-tag">NF-e</span>
+          <span class="sys-tag">Financeiro</span>
+        </div>
+        <div class="sys-meta">DMS Honda · Todos os fluxos · API: Sim (Homes)</div>
+        <div class="sys-note sys-note-ok">Fonte da verdade (ERP mandatário)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workflows -->
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="margin-top:32px;border-left:3px solid var(--red);padding-left:12px">Workflows</div>
+  <div class="collapsible-body">
+    <div class="sys-grid" style="margin-top:12px">
+      <div class="sys-card">
+        <h3>HOLMES</h3>
+        <div class="role">Emplacamento / Logística</div>
+        <div class="sys-tags">
+          <span class="sys-tag">Emplacamento</span>
+          <span class="sys-tag">DETRAN</span>
+          <span class="sys-tag">Financeiro</span>
+        </div>
+        <div class="sys-meta">SaaS · À vista, Financiamento · API: A verificar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Integrações -->
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="margin-top:32px;border-left:3px solid var(--red);padding-left:12px">Integrações</div>
+  <div class="collapsible-body">
+    <div class="sys-grid" style="margin-top:12px">
+      <div class="sys-card">
+        <h3>FANDI</h3>
+        <div class="role">Simulação de Financiamento</div>
+        <div class="sys-tags">
+          <span class="sys-tag">Simulação</span>
+          <span class="sys-tag">Bancos parceiros</span>
+        </div>
+        <div class="sys-meta">Específico · Financiamento · API: A verificar</div>
+        <div class="sys-note sys-note-ok">Essencial — sem substituto direto</div>
+      </div>
+      <div class="sys-card">
+        <h3>IHS</h3>
+        <div class="role">Consórcio Honda</div>
+        <div class="sys-tags"><span class="sys-tag">Consórcio Honda</span></div>
+        <div class="sys-meta">Honda · Consórcio · API: Sim</div>
+        <div class="sys-note sys-note-ok">Possui API — facilita integração</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ REQUISITOS ═══ -->
+<div class="section" id="requisitos">
+
+  <!-- Régua totalizadora clicável -->
+  <div class="stat-filters">
+    <button class="stat-filter active" onclick="filtReq('all',this)">
+      <div class="sf-num red">48</div>
+      <div class="sf-lbl">Total de Requisitos</div>
+    </button>
+    <button class="stat-filter" onclick="filtReq('func',this)">
+      <div class="sf-num">32</div>
+      <div class="sf-lbl">Funcionais</div>
+    </button>
+    <button class="stat-filter" onclick="filtReq('nfunc',this)">
+      <div class="sf-num">10</div>
+      <div class="sf-lbl">Não Funcionais</div>
+    </button>
+    <button class="stat-filter" onclick="filtReq('gov',this)">
+      <div class="sf-num">6</div>
+      <div class="sf-lbl">Governança</div>
+    </button>
+  </div>
+
+  <!-- ── INTERFACE ÚNICA ── -->
+  <div class="req-section" data-req-type="func">
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="border-left:3px solid var(--red);padding-left:12px">Interface Única de Vendas</div>
+  <div class="collapsible-body">
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">1. Cadastro do lead / cliente</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-001</td><td><strong>Cadastro unificado de leads</strong></td><td>Um único ponto de entrada, sem recadastro em outros sistemas</td><td><span class="c c-crit">P0</span></td></tr>
+      <tr><td>RF-002</td><td><strong>Enriquecimento progressivo</strong></td><td>Dados adicionais conforme avanço no funil (lead → cliente)</td><td><span class="c c-crit">P0</span></td></tr>
+      <tr><td>RF-003</td><td><strong>Consulta CPF/CNPJ automática</strong></td><td>Preenchimento automático via Receita Federal</td><td><span class="c c-high">P1</span></td></tr>
+      <tr><td>RF-005</td><td><strong>Deduplicação de registros</strong></td><td>Impedir duplicados via CPF, telefone ou e-mail</td><td><span class="c c-high">P1</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">2. Visão de estoque</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-027</td><td><strong>Visão unificada de estoque</strong></td><td>Estoque consultado em fonte única (LINX), sem consultas paralelas</td><td><span class="c c-high">P1</span></td></tr>
+      <tr><td>RF-028</td><td><strong>Reserva de veículo</strong></td><td>Reserva automática ao gerar proposta, impedindo venda duplicada</td><td><span class="c c-high">P1</span></td></tr>
+      <tr><td>RF-012</td><td><strong>Catálogo digital integrado</strong></td><td>Motos disponíveis com preços e especificações vinculadas ao estoque real</td><td><span class="c c-med">P2</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">3. Captura de documentos (OCR)</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-019</td><td><strong>Upload padronizado</strong></td><td>Interface com categorização e formato padrão</td><td><span class="c c-crit">P0</span></td></tr>
+      <tr><td>RF-020</td><td><strong>Validação automática (OCR)</strong></td><td>Verificar se documento corresponde ao solicitado</td><td><span class="c c-high">P1</span></td></tr>
+      <tr><td>RF-021</td><td><strong>Checklist dinâmico</strong></td><td>Documentos necessários variam por modalidade de pagamento</td><td><span class="c c-high">P1</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">4. Geração da proposta comercial</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-011</td><td><strong>Geração automática de proposta</strong></td><td>Dados do funil fluem sem re-entrar informações</td><td><span class="c c-crit">P0</span></td></tr>
+      <tr><td>RF-013</td><td><strong>Envio digital ao cliente</strong></td><td>Proposta via WhatsApp/e-mail com aceite digital</td><td><span class="c c-high">P1</span></td></tr>
+      <tr><td>RF-014</td><td><strong>Negociação com histórico</strong></td><td>Descontos, condições especiais e aprovações com rastreabilidade</td><td><span class="c c-high">P1</span></td></tr>
+      <tr><td>RF-017</td><td><strong>Comparativo de condições</strong></td><td>Opções lado a lado (à vista, financiamento, consórcio)</td><td><span class="c c-med">P2</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">5. Aprovação gerencial</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-008</td><td><strong>Regras de entrada/saída por etapa</strong></td><td>Output do comercial é o input do faturamento — nada avança incompleto</td><td><span class="c c-crit">P0</span></td></tr>
+      <tr><td>RF-022</td><td><strong>Pré-validação antes do faturamento</strong></td><td>Bloquear avanço se documentação estiver incompleta</td><td><span class="c c-crit">P0</span></td></tr>
+      <tr><td>RF-009</td><td><strong>Dashboard gerencial</strong></td><td>Painel com metas, desempenho e acompanhamento em tempo real</td><td><span class="c c-high">P1</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">6. Acompanhamento dos pedidos</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-006</td><td><strong>Pipeline visual de vendas</strong></td><td>Kanban com etapas configuráveis por modalidade</td><td><span class="c c-crit">P0</span></td></tr>
+      <tr><td>RF-007</td><td><strong>Automação de cadência</strong></td><td>Fluxos automáticos de nutrição com templates e gatilhos</td><td><span class="c c-high">P1</span></td></tr>
+      <tr><td>RF-010</td><td><strong>Histórico unificado do cliente</strong></td><td>Timeline única de todas as interações por cliente</td><td><span class="c c-high">P1</span></td></tr>
+    </tbody></table></div>
+
+    <!-- Subgrupo Integrações -->
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:20px;margin-top:20px">
+      <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="1.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        Integrações
+      </div>
+
+      <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:8px 0 8px">FANDI — Análise de Financiamentos</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+        <tr><td>RF-015</td><td><strong>Integração FANDI</strong></td><td>Simulação de financiamento sem sair da interface única</td><td><span class="c c-crit">P0</span></td></tr>
+        <tr><td>RF-018</td><td><strong>Status de aprovação real-time</strong></td><td>Rastrear análise de crédito e score dentro da interface</td><td><span class="c c-high">P1</span></td></tr>
+      </tbody></table></div>
+
+      <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">Usados — Avaliação de Seminovos</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+        <tr><td>RF-029</td><td><strong>Avaliação de seminovos integrada</strong></td><td>Processo de avaliação do veículo de entrada dentro da interface única</td><td><span class="c c-med">P2</span></td></tr>
+      </tbody></table></div>
+
+      <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">IHS / SIGMA — Consórcio</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+        <tr><td>RF-016</td><td><strong>Integração IHS/SIGMA</strong></td><td>Consulta de consórcio via API, resultado dentro da interface única</td><td><span class="c c-high">P1</span></td></tr>
+      </tbody></table></div>
+    </div>
+
+  </div>
+
+  </div><!-- /req-section func -->
+
+  <!-- ── ERP ── -->
+  <div class="req-section" data-req-type="func">
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="margin-top:32px;border-left:3px solid var(--red);padding-left:12px">ERP (LINX)</div>
+  <div class="collapsible-body">
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">Cadastro automático no Linx</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-004</td><td><strong>Sync bidirecional com ERP</strong></td><td>Espelhamento CRM ↔ LINX, com LINX como fonte da verdade</td><td><span class="c c-crit">P0</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">Emissão de Nota Fiscal</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-023</td><td><strong>Faturamento automatizado</strong></td><td>Dados fluem do funil ao ERP sem re-digitação</td><td><span class="c c-crit">P0</span></td></tr>
+      <tr><td>RF-024</td><td><strong>Conferência automatizada</strong></td><td>Validação automática de dados/documentos antes da emissão</td><td><span class="c c-crit">P0</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">Controle de estoque/trânsito</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-027</td><td><strong>Visão unificada de estoque</strong></td><td>LINX como fonte única — Bússola consome via API, não duplica</td><td><span class="c c-high">P1</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">Financeiro e conciliação</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-025</td><td><strong>Gestão de pendências</strong></td><td>Dashboard de pendências com responsável e prazo</td><td><span class="c c-high">P1</span></td></tr>
+      <tr><td>RF-026</td><td><strong>Meios de recebimento integrados</strong></td><td>PIX, boleto, transferência conciliados automaticamente no ERP</td><td><span class="c c-high">P1</span></td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div><!-- /req-section func -->
+
+  <!-- ── WORKFLOWS ── -->
+  <div class="req-section" data-req-type="func">
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="margin-top:32px;border-left:3px solid var(--red);padding-left:12px">Workflows</div>
+  <div class="collapsible-body">
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">Aprovações gerenciais</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-008</td><td><strong>Regras de entrada/saída por etapa</strong></td><td>Garantir que nada avance sem estar dentro do padrão</td><td><span class="c c-crit">P0</span></td></tr>
+      <tr><td>RF-022</td><td><strong>Pré-validação antes do faturamento</strong></td><td>Bloquear avanço com documentação incompleta ou inconsistente</td><td><span class="c c-crit">P0</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">Pedido de pagamento CNH/CDC</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-026</td><td><strong>Meios de recebimento integrados</strong></td><td>Execução conforme fluxo financeiro aprovado, com coleta de assinatura</td><td><span class="c c-high">P1</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">Emplacamento</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-030</td><td><strong>Rastreamento de emplacamento</strong></td><td>Status visível no painel do vendedor e do gestor</td><td><span class="c c-med">P2</span></td></tr>
+      <tr><td>RF-032</td><td><strong>Integração Holmes</strong></td><td>Dados de emplacamento sincronizados automaticamente</td><td><span class="c c-high">P1</span></td></tr>
+    </tbody></table></div>
+
+    <h3 style="font-size:13px;font-weight:600;color:var(--text-muted);margin:16px 0 8px">Finalização da venda</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>P</th></tr></thead><tbody>
+      <tr><td>RF-031</td><td><strong>Rastreamento de entrega</strong></td><td>Acompanhamento com notificação ao cliente e histórico consolidado</td><td><span class="c c-med">P2</span></td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div><!-- /req-section func -->
+
+  <!-- ── TRANSVERSAIS: NÃO FUNCIONAIS ── -->
+  <div class="req-section" data-req-type="nfunc">
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="margin-top:32px;border-left:3px solid #555;padding-left:12px">Requisitos Não Funcionais (Transversais)</div>
+  <div class="collapsible-body">
+    <div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>ID</th><th>Categoria</th><th>Requisito</th><th>Critério de Aceite</th></tr></thead><tbody>
+      <tr><td>RNF-001</td><td>Integração</td><td><strong>API RESTful para todos os sistemas</strong></td><td>100% das integrações via API</td></tr>
+      <tr><td>RNF-002</td><td>Performance</td><td><strong>Tempo de resposta &lt; 3s</strong></td><td>P95 latência &lt; 3s</td></tr>
+      <tr><td>RNF-003</td><td>Mobilidade</td><td><strong>Mobile-first</strong></td><td>Responsivo em telas &ge; 375px</td></tr>
+      <tr><td>RNF-004</td><td>Disponibilidade</td><td><strong>SLA 99.5% uptime</strong></td><td>Uptime &ge; 99.5%</td></tr>
+      <tr><td>RNF-005</td><td>Segurança</td><td><strong>Dados PII criptografados</strong></td><td>AES-256 + TLS 1.3</td></tr>
+      <tr><td>RNF-006</td><td>Escalabilidade</td><td><strong>Multi-filial desde o dia 1</strong></td><td>N filiais sem refatoração</td></tr>
+      <tr><td>RNF-007</td><td>Compatibilidade</td><td><strong>Suporte a legados</strong></td><td>Adapter pattern para sistemas sem API</td></tr>
+      <tr><td>RNF-008</td><td>UX</td><td><strong>Interface única — sem troca de sistema</strong></td><td>0 logins em sistemas satélites</td></tr>
+      <tr><td>RNF-009</td><td>Auditoria</td><td><strong>Log de todas as operações</strong></td><td>Audit trail completo</td></tr>
+      <tr><td>RNF-010</td><td>Manutenibilidade</td><td><strong>Código proprietário e documentado</strong></td><td>Repositório + docs entregues</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div><!-- /req-section nfunc -->
+
+  <!-- ── TRANSVERSAIS: GOVERNANÇA ── -->
+  <div class="req-section" data-req-type="gov">
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="margin-top:32px;border-left:3px solid #555;padding-left:12px">Requisitos de Governança (Transversais)</div>
+  <div class="collapsible-body">
+    <div class="note" style="margin-top:12px"><b>Decisão da reunião:</b> TI deve governar TODA tecnologia. Nenhuma filial opera com stack diferente.</div>
+    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Requisito</th><th>Descrição</th><th>Se Ausente</th></tr></thead><tbody>
+      <tr><td>RG-001</td><td><strong>Governança centralizada de TI</strong></td><td>Nenhum sistema adotado sem validação da TI</td><td><span class="c c-crit">Fragmentação entre filiais</span></td></tr>
+      <tr><td>RG-002</td><td><strong>Padronização entre filiais</strong></td><td>Mesma stack e processos em todas as unidades</td><td><span class="c c-crit">Dados incomparáveis</span></td></tr>
+      <tr><td>RG-003</td><td><strong>Patrocinador executivo</strong></td><td>Sponsor com autoridade sobre TI, comercial e faturamento</td><td><span class="c c-crit">Decisões travadas</span></td></tr>
+      <tr><td>RG-004</td><td><strong>Comitê com autonomia</strong></td><td>Representantes com poder de decisão na mesa</td><td><span class="c c-high">Atrasos em aprovações</span></td></tr>
+      <tr><td>RG-005</td><td><strong>Propriedade intelectual</strong></td><td>Todo desenvolvimento proprietário do Grupo</td><td><span class="c c-high">Lock-in de fornecedor</span></td></tr>
+      <tr><td>RG-006</td><td><strong>Arquitetura definida com TI</strong></td><td>Stack construída junto com TI, não imposta</td><td><span class="c c-high">Resistência interna</span></td></tr>
+    </tbody></table></div>
+  </div>
+  </div><!-- /req-section gov -->
+
+</div>
+
+<!-- ═══ ADERENCIA ═══ -->
+<div class="section" id="aderência">
+  <div class="section-title">Calculadora de Aderência</div>
+  <div class="note"><b>Como usar:</b> Clique em um quadrante para filtrar a análise. Marque os requisitos que cada sistema atende — o percentual de aderência é calculado automaticamente. Os dados são salvos automaticamente no navegador.</div>
+
+  <!-- Toolbar de persistência -->
+  <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;align-items:center">
+    <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)" id="save-status">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+      Dados salvos localmente
+    </div>
+    <div style="flex:1"></div>
+    <button onclick="window._exportJSON()" style="padding:6px 14px;border:1px solid var(--border);background:var(--white);color:var(--text-secondary);font-family:var(--font);font-size:12px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:5px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Exportar JSON
+    </button>
+    <label style="padding:6px 14px;border:1px solid var(--border);background:var(--white);color:var(--text-secondary);font-family:var(--font);font-size:12px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:5px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Importar JSON
+      <input type="file" accept=".json" onchange="window._importJSON(this)" style="display:none">
+    </label>
+    <button onclick="window._resetAll()" style="padding:6px 14px;border:1px solid #fecaca;background:#fef2f2;color:#dc2626;font-family:var(--font);font-size:12px;border-radius:6px;cursor:pointer">
+      Limpar tudo
+    </button>
+  </div>
+
+  <!-- Mapa de quadrantes clicável -->
+  <div id="quad-map" style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:24px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:800px;margin:0 auto">
+      <div class="quad-btn active" data-quad="0" onclick="window._filtQuad(0,this)" style="background:var(--bg);border-radius:6px 0 0 0;padding:20px;cursor:pointer;border:2px solid var(--red);transition:all 0.2s">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span style="background:#1a1a1a;color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:4px;letter-spacing:0.5px">INTERFACE ÚNICA DE VENDAS</span>
+          <span style="background:rgba(227,27,35,0.1);color:#E31B23;font-size:9px;font-weight:600;padding:4px 10px;border-radius:11px;border:1px solid rgba(227,27,35,0.3)">1 solução</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+          <div style="text-align:center"><div style="width:28px;height:28px;border-radius:50%;background:#999;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:5px;font-weight:700">SYONET</span></div><div style="font-size:8px;color:#999">CRM</div></div>
+          <div style="text-align:center"><div style="width:24px;height:24px;border-radius:50%;background:#999;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:5px;font-weight:700">PITOM</span></div><div style="font-size:8px;color:#999">Propostas</div></div>
+          <div style="text-align:center"><div style="width:26px;height:26px;border-radius:50%;background:#999;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:4px;font-weight:700">BÚSSOLA</span></div><div style="font-size:8px;color:#999">Usados</div></div>
+          <div style="text-align:center"><div style="width:22px;height:22px;border-radius:50%;background:#999;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:5px;font-weight:700">SIGMA</span></div><div style="font-size:8px;color:#999">Consórcio</div></div>
+        </div>
+      </div>
+      <div class="quad-btn" data-quad="1" onclick="window._filtQuad(1,this)" style="background:#f0fdf4;border-radius:0 6px 0 0;padding:20px;cursor:pointer;border:2px solid transparent;transition:all 0.2s">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span style="background:#1a1a1a;color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:4px">ERP</span>
+          <span style="background:rgba(227,27,35,0.1);color:#E31B23;font-size:9px;font-weight:600;padding:4px 10px;border-radius:11px;border:1px solid rgba(227,27,35,0.3)">1 solução</span>
+        </div>
+        <div style="display:flex;justify-content:center">
+          <div style="text-align:center"><div style="width:36px;height:36px;border-radius:50%;background:#16a34a;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:8px;font-weight:700">LINX</span></div><div style="font-size:9px;color:#666">DMS Honda</div><div style="font-size:8px;color:#16a34a">Fonte da verdade</div></div>
+        </div>
+      </div>
+      <div class="quad-btn" data-quad="3" onclick="window._filtQuad(3,this)" style="background:#fff7ed;border-radius:0 0 0 6px;padding:20px;cursor:pointer;border:2px solid transparent;transition:all 0.2s">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span style="background:#1a1a1a;color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:4px">INTEGRAÇÕES</span>
+          <span style="background:rgba(22,163,74,0.1);color:#16a34a;font-size:9px;font-weight:600;padding:4px 10px;border-radius:11px;border:1px solid rgba(22,163,74,0.3)">N soluções</span>
+        </div>
+        <div style="display:flex;gap:16px;justify-content:center">
+          <div style="text-align:center"><div style="width:28px;height:28px;border-radius:50%;background:#ca8a04;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:5px;font-weight:700">FANDI</span></div><div style="font-size:8px;color:#666">Financ.</div></div>
+          <div style="text-align:center"><div style="width:26px;height:26px;border-radius:50%;background:#16a34a;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:6px;font-weight:700">IHS</span></div><div style="font-size:8px;color:#666">Consórcio</div></div>
+          <div style="text-align:center"><div style="width:22px;height:22px;border-radius:50%;background:#999;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:5px;font-weight:700">SIGMA</span></div><div style="font-size:8px;color:#666">Consórcio</div></div>
+        </div>
+      </div>
+      <div class="quad-btn" data-quad="2" onclick="window._filtQuad(2,this)" style="background:var(--bg);border-radius:0 0 6px 0;padding:20px;cursor:pointer;border:2px solid transparent;transition:all 0.2s">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span style="background:#1a1a1a;color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:4px">WORKFLOWS</span>
+          <span style="background:rgba(22,163,74,0.1);color:#16a34a;font-size:9px;font-weight:600;padding:4px 10px;border-radius:11px;border:1px solid rgba(22,163,74,0.3)">N soluções</span>
+        </div>
+        <div style="display:flex;justify-content:center">
+          <div style="text-align:center"><div style="width:28px;height:28px;border-radius:50%;background:#ca8a04;margin:0 auto 4px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-size:4px;font-weight:700">VIA NUV.</span></div><div style="font-size:8px;color:#666">Emplacamento</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Legenda -->
+    <div style="display:flex;gap:20px;justify-content:center;margin-top:12px;font-size:11px;color:var(--text-secondary)">
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:50%;background:#16a34a"></div> Protagonista</div>
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:50%;background:#ca8a04"></div> Relevante</div>
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:50%;background:#999"></div> A analisar</div>
+    </div>
+  </div>
+
+  <!-- Painel de scores (filtrado) -->
+  <div id="score-panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:28px">
+  </div>
+
+  <!-- Quadrantes com requisitos -->
+  <div id="ader-app"></div>
+
+</div>
+
+<script>
+(function(){
+  var data = [
+    { quadrante:'Interface Única de Vendas', cor:'#E31B23',
+      sistemas:['SYONET','PITOM','BÚSSOLA','SIGMA'],
+      processos:[
+        { nome:'1. Cadastro do lead / cliente', reqs:['Cadastro unificado de leads','Enriquecimento progressivo','Consulta CPF/CNPJ automática','Deduplicação de registros'] },
+        { nome:'2. Visão de estoque', reqs:['Visão unificada de estoque','Reserva de veículo','Catálogo digital integrado'] },
+        { nome:'3. Captura de documentos (OCR)', reqs:['Upload padronizado','Validação automática (OCR)','Checklist dinâmico'] },
+        { nome:'4. Geração da proposta comercial', reqs:['Geração automática de proposta','Envio digital ao cliente','Negociação com histórico','Comparativo de condições'] },
+        { nome:'5. Aprovação gerencial', reqs:['Regras entrada/saída por etapa','Pré-validação antes faturamento','Dashboard gerencial'] },
+        { nome:'6. Acompanhamento dos pedidos', reqs:['Pipeline visual de vendas','Automação de cadência','Histórico unificado do cliente'] },
+        { nome:'7. Integrações', reqs:['Integração FANDI','Status aprovação real-time','Avaliação seminovos integrada','Integração IHS/SIGMA'] }
+      ]
+    },
+    { quadrante:'ERP', cor:'#16a34a',
+      sistemas:['LINX'],
+      processos:[
+        { nome:'Cadastro automático no Linx', reqs:['Sync bidirecional com ERP'] },
+        { nome:'Emissão de Nota Fiscal', reqs:['Faturamento automatizado','Conferência automatizada'] },
+        { nome:'Controle de estoque/trânsito', reqs:['Estoque fonte única'] },
+        { nome:'Financeiro e conciliação', reqs:['Gestão de pendências','Meios recebimento integrados'] }
+      ]
+    },
+    { quadrante:'Workflows', cor:'#ca8a04',
+      sistemas:['HOLMES'],
+      processos:[
+        { nome:'Aprovações gerenciais', reqs:['Regras entrada/saída (workflow)','Pré-validação (workflow)'] },
+        { nome:'Emplacamento', reqs:['Rastreamento emplacamento','Integração Holmes'] },
+        { nome:'Finalização da venda', reqs:['Rastreamento entrega'] }
+      ]
+    },
+    { quadrante:'Integrações', cor:'#999', individual:true,
+      sistemas:['FANDI','IHS','SIGMA'],
+      subSistemas:{
+        'FANDI': { processos:[
+          { nome:'Financiamento', reqs:['Simulação de financiamento','Score e aprovação crédito'] }
+        ]},
+        'IHS': { processos:[
+          { nome:'Consórcio Honda', reqs:['Proposta consórcio via API','Acompanhamento de cotas','Parcelas e contemplação'] }
+        ]},
+        'SIGMA': { processos:[
+          { nome:'Consórcio', reqs:['Proposta consórcio via API','Acompanhamento de cotas','Parcelas e contemplação'] }
+        ]}
+      },
+      processos:[] // preenchido abaixo
+    }
+  ];
+
+  // Requisitos transversais
+  var nfReqs = ['API RESTful','Tempo de resposta < 3s','Mobile-first','SLA 99.5% uptime','Dados PII criptografados','Multi-filial desde o dia 1','Suporte a legados','Interface única — sem troca de sistema','Log de todas as operações','Código proprietário e documentado'];
+  var govReqs = ['Governança centralizada de TI','Padronização entre filiais','Patrocinador executivo','Comitê com autonomia','Propriedade intelectual','Arquitetura definida com TI'];
+
+  // Adicionar transversais a quadrantes normais
+  data.forEach(function(q){
+    if(!q.individual){
+      q.processos.push({ nome:'Requisitos Não Funcionais', reqs: nfReqs.slice() });
+      q.processos.push({ nome:'Requisitos de Governança', reqs: govReqs.slice() });
+    } else {
+      // Para integrações: cada sub-sistema recebe os transversais
+      q.sistemas.forEach(function(s){
+        q.subSistemas[s].processos.push({ nome:'Requisitos Não Funcionais', reqs: nfReqs.slice() });
+        q.subSistemas[s].processos.push({ nome:'Requisitos de Governança', reqs: govReqs.slice() });
+      });
+    }
+  });
+
+  // Estado: scores
+  var scores = {};
+  data.forEach(function(q){
+    if(!q.individual){
+      var totalReqs = 0;
+      q.processos.forEach(function(p){ totalReqs += p.reqs.length; });
+      q.sistemas.forEach(function(s){
+        var key = q.quadrante+'||'+s;
+        scores[key] = { total: totalReqs, checked: 0, quadrante: q.quadrante, sistema: s, cor: q.cor };
+      });
+    } else {
+      q.sistemas.forEach(function(s){
+        var totalReqs = 0;
+        q.subSistemas[s].processos.forEach(function(p){ totalReqs += p.reqs.length; });
+        var key = q.quadrante+'||'+s;
+        scores[key] = { total: totalReqs, checked: 0, quadrante: q.quadrante, sistema: s, cor: q.cor };
+      });
+    }
+  });
+
+  var activeIntSys = null; // filtro ativo no quadrante integrações
+
+  function renderScores(){
+    var panel = document.getElementById('score-panel');
+    var html = '';
+    data.forEach(function(q, qi){
+      if(activeQuad !== null && qi !== activeQuad) return;
+      q.sistemas.forEach(function(s){
+        var key = q.quadrante+'||'+s;
+        var sc = scores[key];
+        var pct = sc.total>0 ? Math.round(sc.checked/sc.total*100) : 0;
+        var color = pct>=70?'#16a34a':pct>=40?'#ca8a04':'#dc2626';
+        if(pct===0) color='#ccc';
+        var clickable = q.individual;
+        var isActive = clickable && activeIntSys === s;
+        var border = isActive ? 'box-shadow:inset 0 0 0 2px #E31B23;' : '';
+        var cursor = clickable ? 'cursor:pointer;' : '';
+        var onclick = clickable ? ' onclick="window._filtIntSys(\''+s+'\')"' : '';
+        html += '<div style="background:var(--white);padding:16px;text-align:center;'+border+cursor+'"'+onclick+'>';
+        html += '<div style="font-size:24px;font-weight:700;color:'+color+';letter-spacing:-1px">'+pct+'%</div>';
+        html += '<div style="font-size:11px;font-weight:600;color:var(--text);margin:2px 0">'+s+'</div>';
+        html += '<div style="font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">'+q.quadrante+'</div>';
+        html += '<div style="height:4px;background:var(--bg);border-radius:2px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+color+';border-radius:2px;transition:width 0.3s"></div></div>';
+        html += '<div style="font-size:10px;color:var(--text-muted);margin-top:4px">'+sc.checked+' / '+sc.total+'</div>';
+        html += '</div>';
+      });
+    });
+    panel.innerHTML = html;
+  }
+
+  function renderApp(){
+    var app = document.getElementById('ader-app');
+    var html = '';
+    data.forEach(function(q, qi){
+      html += '<div data-quad-idx="'+qi+'">';
+      html += '<div class="section-title collapsible" onclick="toggleCollapse(this)" style="margin-top:24px;border-left:3px solid '+q.cor+';padding-left:12px">'+q.quadrante+'</div>';
+      html += '<div class="collapsible-body">';
+
+      if(!q.individual){
+        // Quadrante normal: uma tabela com todos os sistemas como colunas
+        var colCount = q.sistemas.length + 1;
+        html += '<div class="tbl-wrap" style="overflow-x:auto;margin-top:12px"><table style="table-layout:fixed;width:100%"><colgroup><col style="width:40%">';
+        q.sistemas.forEach(function(){ html += '<col style="width:'+Math.floor(60/q.sistemas.length)+'%">'; });
+        html += '</colgroup><thead><tr><th>Requisito</th>';
+        q.sistemas.forEach(function(s){ html += '<th style="text-align:center">'+s+'</th>'; });
+        html += '</tr></thead><tbody>';
+        q.processos.forEach(function(p, pi){
+          html += '<tr><td colspan="'+colCount+'" style="background:var(--bg);font-weight:600;font-size:12px;color:var(--text-secondary);padding:10px 16px;border-bottom:1px solid var(--border)">'+p.nome+'</td></tr>';
+          p.reqs.forEach(function(r, ri){
+            html += '<tr><td>'+r+'</td>';
+            q.sistemas.forEach(function(s){
+              var cbId = 'cb_'+qi+'_'+pi+'_'+ri+'_'+s.replace(/[^a-zA-Z]/g,'');
+              var key = q.quadrante+'||'+s;
+              html += '<td style="text-align:center"><input type="checkbox" id="'+cbId+'" onchange="window._aderUpd(\''+key.replace(/'/g,"\\'")+'\',this.checked)" style="accent-color:'+q.cor+';width:16px;height:16px;cursor:pointer"></td>';
+            });
+            html += '</tr>';
+          });
+        });
+        html += '</tbody></table></div>';
+      } else {
+        // Quadrante individual: uma tabela por sistema, filtráveis
+        html += '<p style="font-size:12px;color:var(--text-muted);margin:12px 0 16px">Selecione um sistema no painel acima para ver sua análise individual.</p>';
+        q.sistemas.forEach(function(s, si){
+          var subProcs = q.subSistemas[s].processos;
+          var visible = (activeIntSys === null || activeIntSys === s) ? '' : 'display:none;';
+          html += '<div data-int-sys="'+s+'" style="'+visible+'margin-bottom:16px">';
+          html += '<h3 style="font-size:14px;font-weight:600;color:var(--text);margin:8px 0;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:'+q.cor+';display:inline-block"></span>'+s+'</h3>';
+          html += '<div class="tbl-wrap" style="overflow-x:auto"><table style="table-layout:fixed;width:100%"><colgroup><col style="width:60%"><col style="width:40%"></colgroup>';
+          html += '<thead><tr><th>Requisito</th><th style="text-align:center">'+s+'</th></tr></thead><tbody>';
+          subProcs.forEach(function(p, pi){
+            html += '<tr><td colspan="2" style="background:var(--bg);font-weight:600;font-size:12px;color:var(--text-secondary);padding:10px 16px;border-bottom:1px solid var(--border)">'+p.nome+'</td></tr>';
+            p.reqs.forEach(function(r, ri){
+              var cbId = 'cb_'+qi+'_int_'+si+'_'+pi+'_'+ri;
+              var key = q.quadrante+'||'+s;
+              html += '<tr><td>'+r+'</td>';
+              html += '<td style="text-align:center"><input type="checkbox" id="'+cbId+'" onchange="window._aderUpd(\''+key.replace(/'/g,"\\'")+'\',this.checked)" style="accent-color:'+q.cor+';width:16px;height:16px;cursor:pointer"></td>';
+              html += '</tr>';
+            });
+          });
+          html += '</tbody></table></div></div>';
+        });
+      }
+
+      html += '</div>';
+      html += '</div>';
+    });
+    app.innerHTML = html;
+  }
+
+  var activeQuad = null; // null = all
+
+  window._filtIntSys = function(sys){
+    if(activeIntSys === sys) { activeIntSys = null; } else { activeIntSys = sys; }
+    // Filtrar tabelas de integrações
+    document.querySelectorAll('[data-int-sys]').forEach(function(el){
+      el.style.display = (activeIntSys === null || el.dataset.intSys === activeIntSys) ? '' : 'none';
+    });
+    renderScores();
+  };
+
+  window._aderUpd = function(key, checked){
+    scores[key].checked += checked ? 1 : -1;
+    renderScores();
+  };
+
+  window._filtQuad = function(idx, btn){
+    // Toggle: se clicar no mesmo, volta para todos
+    if(activeQuad === idx) { activeQuad = null; } else { activeQuad = idx; }
+    // Visual
+    document.querySelectorAll('.quad-btn').forEach(function(b){ b.style.borderColor = 'transparent'; b.style.opacity = activeQuad === null ? '1' : '0.4'; });
+    if(activeQuad !== null) {
+      btn.style.borderColor = '#E31B23';
+      btn.style.opacity = '1';
+    } else {
+      document.querySelectorAll('.quad-btn').forEach(function(b){ b.style.opacity = '1'; });
+    }
+    // Filtrar tabelas
+    var tables = document.querySelectorAll('[data-quad-idx]');
+    tables.forEach(function(t){
+      t.style.display = (activeQuad === null || parseInt(t.dataset.quadIdx) === activeQuad) ? '' : 'none';
+    });
+    renderScores();
+  };
+
+  renderScores();
+  renderApp();
+
+  // ═══ PERSISTÊNCIA: IndexedDB + JSON ═══
+  var DB_NAME = 'GrupoLinhares_Aderencia';
+  var DB_VER = 1;
+  var STORE = 'checkboxes';
+
+  function openDB(cb){
+    var req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = function(e){
+      var db = e.target.result;
+      if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+    };
+    req.onsuccess = function(e){ cb(e.target.result); };
+    req.onerror = function(){ console.warn('IndexedDB não disponível, usando memória'); };
+  }
+
+  function saveState(){
+    var state = {};
+    document.querySelectorAll('#ader-app input[type="checkbox"]').forEach(function(cb){
+      if(cb.id) state[cb.id] = cb.checked;
+    });
+    // Salvar no IndexedDB
+    openDB(function(db){
+      var tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(state, 'state');
+      tx.oncomplete = function(){
+        var el = document.getElementById('save-status');
+        if(el) el.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Salvo às ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      };
+    });
+  }
+
+  function restoreState(){
+    openDB(function(db){
+      var tx = db.transaction(STORE, 'readonly');
+      var req = tx.objectStore(STORE).get('state');
+      req.onsuccess = function(){
+        var state = req.result;
+        if(!state) return;
+        applyState(state);
+      };
+    });
+  }
+
+  function applyState(state){
+    // Reset scores
+    Object.keys(scores).forEach(function(k){ scores[k].checked = 0; });
+    // Aplicar checkboxes
+    Object.keys(state).forEach(function(id){
+      var cb = document.getElementById(id);
+      if(cb && state[id]){
+        cb.checked = true;
+        // Recalcular score — extrair key do onchange
+        var onc = cb.getAttribute('onchange');
+        if(onc){
+          var match = onc.match(/_aderUpd\('([^']+)'/);
+          if(match) scores[match[1]].checked++;
+        }
+      }
+    });
+    renderScores();
+    var el = document.getElementById('save-status');
+    if(el) el.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Dados restaurados';
+  }
+
+  // Auto-save: interceptar _aderUpd original
+  var origAderUpd = window._aderUpd;
+  window._aderUpd = function(key, checked){
+    origAderUpd(key, checked);
+    saveState();
+  };
+
+  // Exportar JSON
+  window._exportJSON = function(){
+    var state = {};
+    document.querySelectorAll('#ader-app input[type="checkbox"]').forEach(function(cb){
+      if(cb.id) state[cb.id] = cb.checked;
+    });
+    var blob = new Blob([JSON.stringify({
+      versao: '1.0',
+      data: new Date().toISOString(),
+      projeto: 'Grupo Linhares — Análise de Aderência',
+      checkboxes: state,
+      scores: Object.keys(scores).reduce(function(acc,k){
+        var s = scores[k];
+        acc[k] = { sistema: s.sistema, quadrante: s.quadrante, checked: s.checked, total: s.total, pct: s.total>0?Math.round(s.checked/s.total*100):0 };
+        return acc;
+      },{})
+    }, null, 2)], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'aderencia-grupo-linhares-'+new Date().toISOString().split('T')[0]+'.json';
+    a.click();
+  };
+
+  // Importar JSON
+  window._importJSON = function(input){
+    var file = input.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e){
+      try {
+        var json = JSON.parse(e.target.result);
+        if(json.checkboxes){
+          applyState(json.checkboxes);
+          saveState();
+          alert('Dados importados com sucesso!');
+        }
+      } catch(err){ alert('Erro ao ler arquivo: '+err.message); }
+    };
+    reader.readAsText(file);
+    input.value = '';
+  };
+
+  // Limpar tudo
+  window._resetAll = function(){
+    if(!confirm('Tem certeza? Todos os checkboxes serão desmarcados.')) return;
+    document.querySelectorAll('#ader-app input[type="checkbox"]').forEach(function(cb){ cb.checked = false; });
+    Object.keys(scores).forEach(function(k){ scores[k].checked = 0; });
+    renderScores();
+    saveState();
+  };
+
+  // Restaurar ao carregar
+  setTimeout(restoreState, 300);
+
+})();
+</script>
+
+
+<!-- ═══════ ABA RESULTADO DA ANÁLISE ═══════ -->
+<div class="section" id="resultado">
+  <div class="section-title">Resultado da Análise de Aderência</div>
+  <div class="note"><b>Fonte:</b> Análise cruzada entre os requisitos esperados e as capacidades reais de cada sistema, com base nas 6 reuniões de entendimento realizadas em junho/2026 com as equipes operacionais do Grupo Linhares.</div>
+
+  <div class="ra-tabs" id="ra-tabs"></div>
+  <div id="ra-panels"></div>
+</div>
+
+<script>
+(function(){
+  var raData = [
+    { quad:'Interface única de vendas', systems:['SYONET','PITOM','BÚSSOLA','SIGMA'], procs:[
+      { proc:'1. Cadastro do lead / cliente', reqs:[
+        { r:'Cadastro unificado de leads', s:{ SYONET:['yes','Cadastra leads com gestão completa de pipeline'], PITOM:['no','Cadastra avaliação de moto, não leads'], BÚSSOLA:['partial','Cadastra comprador/vendedor só de seminovas'], SIGMA:['partial','35k clientes mas apenas consórcio'] }},
+        { r:'Enriquecimento progressivo', s:{ SYONET:['no','Campos rígidos, sem enriquecimento'], PITOM:['no','Dados básicos fixos'], BÚSSOLA:['no','Cadastro fixo no Avalia'], SIGMA:['no','Cadastro fixo'] }},
+        { r:'Consulta CPF/CNPJ automática', s:{ SYONET:['no','Sem crítica automática de CPF'], PITOM:['no','Puxa dados pela placa, não CPF'], BÚSSOLA:['no','Não mencionado nas reuniões'], SIGMA:['partial','Consulta por CPF no IHS'] }},
+        { r:'Deduplicação de registros', s:{ SYONET:['partial','Múltiplos vendedores registram mesmo cliente'], PITOM:['no','Sem validação'], BÚSSOLA:['no','Não mencionado'], SIGMA:['no','Não mencionado'] }}
+      ]},
+      { proc:'2. Visão de estoque', reqs:[
+        { r:'Visão unificada de estoque', s:{ SYONET:['no','Não tem visão de estoque'], PITOM:['no','Só avaliação, sem estoque'], BÚSSOLA:['yes','Estoque completo com filtros por regional, loja, status e família'], SIGMA:['no','Sem gestão de estoque'] }},
+        { r:'Reserva de veículo', s:{ SYONET:['no',''], PITOM:['no',''], BÚSSOLA:['yes','Reserva de 24-48h com gestão pelo gerente'], SIGMA:['no',''] }},
+        { r:'Catálogo digital integrado', s:{ SYONET:['no',''], PITOM:['no',''], BÚSSOLA:['yes','Catálogo com fotos, margens e simulador de preço'], SIGMA:['no',''] }}
+      ]},
+      { proc:'3. Captura de documentos (OCR)', reqs:[
+        { r:'Upload padronizado', s:{ SYONET:['no',''], PITOM:['no','Upload padronizado de fotos (lateral, painel)'], BÚSSOLA:['yes','Upload de CNH, termos, consultas Detran no Avalia'], SIGMA:['no',''] }},
+        { r:'Validação automática (OCR)', s:{ SYONET:['no',''], PITOM:['no','Lê placa mas não é OCR documental'], BÚSSOLA:['no','Sem OCR'], SIGMA:['no',''] }},
+        { r:'Checklist dinâmico', s:{ SYONET:['no',''], PITOM:['no',''], BÚSSOLA:['partial','Checklist de documentos no Avalia, mas fixo'], SIGMA:['no',''] }}
+      ]},
+      { proc:'4. Geração da proposta comercial', reqs:[
+        { r:'Geração automática de proposta', s:{ SYONET:['partial','Proposta é feita no Linx'], PITOM:['no',''], BÚSSOLA:['partial','Gera registro de venda mas não proposta formal automática'], SIGMA:['no',''] }},
+        { r:'Envio digital ao cliente', s:{ SYONET:['no',''], PITOM:['no',''], BÚSSOLA:['partial','Compartilha catálogo via WhatsApp'], SIGMA:['no',''] }},
+        { r:'Negociação com histórico', s:{ SYONET:['partial','Funil existe mas é confuso e com métricas distorcidas'], PITOM:['partial','Status aceito/perdido/recebido com histórico'], BÚSSOLA:['yes','Simulação de margem + histórico de avalia e venda'], SIGMA:['no',''] }},
+        { r:'Comparativo de condições', s:{ SYONET:['no',''], PITOM:['partial','Tabela FIPE + Tabela Python como referência'], BÚSSOLA:['yes','Simulação preço vs. margem vs. FIPE em tempo real'], SIGMA:['no',''] }}
+      ]},
+      { proc:'5. Aprovação gerencial', reqs:[
+        { r:'Regras entrada/saída por etapa', s:{ SYONET:['partial','4 etapas mas redundantes e confusas'], PITOM:['no','Status sequenciais (aceito → recebido)'], BÚSSOLA:['partial','Status de moto (recepcionada → preparação → venda)'], SIGMA:['no',''] }},
+        { r:'Pré-validação antes faturamento', s:{ SYONET:['no','Sem validação'], PITOM:['no',''], BÚSSOLA:['partial','Valida margem mas não bloqueia automaticamente'], SIGMA:['no',''] }},
+        { r:'Dashboard gerencial', s:{ SYONET:['partial','Dashboards existem mas dados distorcidos'], PITOM:['no','Relatórios de avaliações e captações'], BÚSSOLA:['yes','Painéis completos: vendas, captação, preparação, margens'], SIGMA:['partial','Painéis de inadimplência e retenção'] }}
+      ]},
+      { proc:'6. Acompanhamento dos pedidos', reqs:[
+        { r:'Pipeline visual de vendas', s:{ SYONET:['partial','Funil existe mas clientes ficam em etapas erradas'], PITOM:['no',''], BÚSSOLA:['partial','Visão de estoque por status, não pipeline de vendas'], SIGMA:['no',''] }},
+        { r:'Automação de cadência', s:{ SYONET:['partial','Módulo campanhas pouco usado, complexo'], PITOM:['no',''], BÚSSOLA:['no',''], SIGMA:['no','Suri opera sem integração'] }},
+        { r:'Histórico unificado do cliente', s:{ SYONET:['partial','Dados fragmentados entre sistemas'], PITOM:['no','Só histórico de avaliações'], BÚSSOLA:['no','Só histórico de seminovas'], SIGMA:['partial','Histórico de consórcio do cliente'] }}
+      ]},
+      { proc:'7. Integrações', reqs:[
+        { r:'Integração FANDI', s:{ SYONET:['no',''], PITOM:['no',''], BÚSSOLA:['no',''], SIGMA:['no',''] }},
+        { r:'Status aprovação real-time', s:{ SYONET:['no',''], PITOM:['no',''], BÚSSOLA:['no',''], SIGMA:['no',''] }},
+        { r:'Avaliação seminovos integrada', s:{ SYONET:['no','Sem integração com Pitom'], PITOM:['yes','É sua função core'], BÚSSOLA:['yes','Gestão completa pós-avaliação (Avalia)'], SIGMA:['no',''] }},
+        { r:'Integração IHS/SIGMA', s:{ SYONET:['no',''], PITOM:['no',''], BÚSSOLA:['no',''], SIGMA:['partial','Recebe dados do IHS via desenvolvedor'] }}
+      ]}
+    ]},
+    { quad:'ERP', systems:['LINX'], procs:[
+      { proc:'Cadastro automático no Linx', reqs:[
+        { r:'Sync bidirecional com ERP', s:{ LINX:['partial','Recebe dados manuais, sem sync bidirecional automático'] }}
+      ]},
+      { proc:'Emissão de nota fiscal', reqs:[
+        { r:'Faturamento automatizado', s:{ LINX:['partial','Faz faturamento mas processo manual — 4 passos para seminovas'] }},
+        { r:'Conferência automatizada', s:{ LINX:['no','Aceita qualquer valor sem validação. Conferência manual com tabela Excel'] }}
+      ]},
+      { proc:'Controle de estoque/trânsito', reqs:[
+        { r:'Estoque fonte única', s:{ LINX:['yes','Estoque oficial homologado Honda. Bússola importa dele'] }}
+      ]},
+      { proc:'Financeiro e conciliação', reqs:[
+        { r:'Gestão de pendências', s:{ LINX:['partial','Registra mas sem gestão proativa de pendências'] }},
+        { r:'Meios recebimento integrados', s:{ LINX:['partial','Aceita formas variadas mas lançamento manual'] }}
+      ]}
+    ]},
+    { quad:'Workflows', systems:['HOLMES'], procs:[
+      { proc:'Aprovações gerenciais', reqs:[
+        { r:'Regras entrada/saída (workflow)', s:{ 'HOLMES':['yes','Ponto de validação real — verifica conformidade com políticas'] }},
+        { r:'Pré-validação (workflow)', s:{ 'HOLMES':['yes','Única etapa que valida proposta antes do faturamento'] }}
+      ]},
+      { proc:'Emplacamento', reqs:[
+        { r:'Rastreamento emplacamento', s:{ 'HOLMES':['partial','Centraliza fluxo mas sem rastreamento granular'] }},
+        { r:'Integração Holmes', s:{ 'HOLMES':['yes','É o próprio sistema'] }}
+      ]},
+      { proc:'Finalização da venda', reqs:[
+        { r:'Rastreamento entrega', s:{ 'HOLMES':['no','Não mencionado rastreamento de entrega nas reuniões'] }}
+      ]}
+    ]},
+    { quad:'FANDI', systems:['FANDI'], procs:[
+      { proc:'Financiamento', reqs:[
+        { r:'Simulação de financiamento', s:{ FANDI:['yes','Core function — consolida 7 bancos, envio automático, pré-recusa por CPF'] }},
+        { r:'Score e aprovação crédito', s:{ FANDI:['yes','Pré-recusa automática + mesa de resgate (5 pessoas)'] }}
+      ]}
+    ]},
+    { quad:'IHS', systems:['IHS'], procs:[
+      { proc:'Consórcio Honda', reqs:[
+        { r:'Proposta consórcio via API', s:{ IHS:['yes','API confirmada. Aquisição de cotas, registro de lances, protocolo'] }},
+        { r:'Acompanhamento de cotas', s:{ IHS:['partial','Consulta individual por CPF. Sem relatórios automáticos'] }},
+        { r:'Parcelas e contemplação', s:{ IHS:['partial','Gestão de lances e boletos, sem relatórios gerenciais automáticos'] }}
+      ]}
+    ]},
+    { quad:'SIGMA (Integrações)', systems:['SIGMA'], procs:[
+      { proc:'Consórcio', reqs:[
+        { r:'Proposta consórcio via API', s:{ SIGMA:['no','CRM de carteira — não gera proposta'] }},
+        { r:'Acompanhamento de cotas', s:{ SIGMA:['yes','Monitora carteira de 35k clientes, inadimplência, retenção'] }},
+        { r:'Parcelas e contemplação', s:{ SIGMA:['partial','Monitora inadimplência mas contemplação via planilhas'] }}
+      ]}
+    ]}
+  ];
+
+  function raCalc(q) {
+    var t = {};
+    q.systems.forEach(function(s){ t[s] = {yes:0,partial:0,no:0,total:0}; });
+    q.procs.forEach(function(p){ p.reqs.forEach(function(rq){
+      q.systems.forEach(function(s){
+        if(rq.s[s]){ var v=rq.s[s][0]; t[s][v]++; t[s].total++; }
+      });
+    }); });
+    return t;
+  }
+
+  function raPct(st) {
+    if(!st.total) return 0;
+    return Math.round(((st.yes + st.partial * 0.5) / st.total) * 100);
+  }
+
+  function raColor(p) {
+    return p >= 60 ? '#16a34a' : p >= 35 ? '#ca8a04' : '#dc2626';
+  }
+
+  function raBadge(v) {
+    if(v==='yes') return '<span class="c c-yes">✓ Atende</span>';
+    if(v==='partial') return '<span class="c c-part">~ Parcial</span>';
+    return '<span class="c c-no">✗ Não atende</span>';
+  }
+
+  var tabsEl = document.getElementById('ra-tabs');
+  var panelsEl = document.getElementById('ra-panels');
+
+  raData.forEach(function(q, i){
+    var btn = document.createElement('button');
+    btn.className = 'ra-tab' + (i===0?' active':'');
+    btn.textContent = q.quad;
+    btn.onclick = function(){
+      document.querySelectorAll('.ra-tab').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.ra-panel').forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('rap-'+i).classList.add('active');
+    };
+    tabsEl.appendChild(btn);
+
+    var panel = document.createElement('div');
+    panel.className = 'ra-panel' + (i===0?' active':'');
+    panel.id = 'rap-'+i;
+
+    var stats = raCalc(q);
+    var html = '<div class="ra-scores">';
+    q.systems.forEach(function(s){
+      var st = stats[s];
+      var p = raPct(st);
+      var c = raColor(p);
+      html += '<div class="ra-score-card"><div class="ra-pct" style="color:'+c+'">'+p+'%</div><div class="ra-sys">'+s+'</div><div class="ra-detail">'+st.yes+' atende · '+st.partial+' parcial · '+st.no+' não</div><div class="ra-bar"><div class="ra-bar-fill" style="width:'+p+'%;background:'+c+'"></div></div></div>';
+    });
+    html += '</div>';
+
+    html += '<div class="ra-legend"><span><span class="c c-yes" style="padding:1px 6px">✓</span> Atende</span><span><span class="c c-part" style="padding:1px 6px">~</span> Parcial</span><span><span class="c c-no" style="padding:1px 6px">✗</span> Não atende</span></div>';
+
+    var sysCols = q.systems.map(function(s){ return '<th>'+s+'</th>'; }).join('');
+    html += '<div class="tbl-wrap"><table class="ra-tbl"><thead><tr><th style="width:35%">Requisito</th>'+sysCols+'</tr></thead><tbody>';
+
+    q.procs.forEach(function(p){
+      html += '<tr class="ra-proc-hdr"><td colspan="'+(q.systems.length+1)+'">'+p.proc+'</td></tr>';
+      p.reqs.forEach(function(rq){
+        html += '<tr><td><strong>'+rq.r+'</strong></td>';
+        q.systems.forEach(function(s){
+          if(rq.s[s]){
+            var val=rq.s[s][0], ev=rq.s[s][1];
+            html += '<td>'+raBadge(val)+(ev?'<div class="ra-ev">'+ev+'</div>':'')+'</td>';
+          } else {
+            html += '<td>—</td>';
+          }
+        });
+        html += '</tr>';
+      });
+    });
+    html += '</tbody></table></div>';
+
+    panel.innerHTML = html;
+    panelsEl.appendChild(panel);
+  });
+})();
+</script>
+
+<!-- ═══════ ABA RECOMENDAÇÃO ═══════ -->
+<div class="section" id="recomendação">
+  <div class="section-title">Recomendação Estratégica</div>
+
+  <!-- Conclusão principal -->
+  <div class="note" style="border-left-color:#dc2626;margin-bottom:28px">
+    <b>Conclusão da análise:</b> Nenhum dos sistemas atuais atende aos requisitos do quadrante Interface Única de Vendas. A recomendação é <b>desenvolver uma solução dedicada</b> que atue como camada orquestradora dos sistemas mantidos. <b>Bússola</b> e <b>Pitom</b> serão <b>eliminados</b> — suas funções (gestão de seminovos e avaliação de veículos) serão absorvidas pela Interface Única.
+  </div>
+
+  <!-- Cards de decisão por quadrante -->
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:32px">
+    <div class="card" style="border-left:3px solid var(--red)">
+      <h3 style="color:var(--red)">Interface Única de Vendas</h3>
+      <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><span class="c c-crit">Desenvolver</span></div>
+      <p>Nenhum sistema atinge 40% de aderência. A Interface Única absorve as funções do Bússola (seminovos) e Pitom (avaliação), que serão eliminados. Solução sob medida que centraliza a operação do vendedor e se comunica com os demais sistemas via API.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--green)">
+      <h3 style="color:var(--green)">ERP (Linx)</h3>
+      <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><span class="c c-yes">Manter</span></div>
+      <p>Sistema homologado Honda e fonte da verdade para faturamento e estoque. Não deve ser substituído. A Interface Única deve integrar-se ao Linx via API para eliminar a redigitação manual e automatizar a conferência.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--yellow)">
+      <h3 style="color:var(--yellow)">Workflows (Holmes)</h3>
+      <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><span class="c c-yes">Manter</span></div>
+      <p>70% de aderência — maior índice entre os quadrantes. Já cumpre seu papel de validação e aprovação. Integrar à Interface Única para que o fluxo de aprovação ocorra sem troca de sistema pelo vendedor.</p>
+    </div>
+    <div class="card" style="border-left:3px solid #999">
+      <h3>Integrações (Fandi · IHS · Sigma)</h3>
+      <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><span class="c c-yes">Manter + Integrar</span></div>
+      <p>Fandi (100%), IHS (67%) e Sigma (50%) atendem suas funções específicas. Devem ser mantidos e conectados à Interface Única via API, eliminando a navegação direta pelo vendedor.</p>
+    </div>
+  </div>
+
+  <!-- Arquitetura proposta -->
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="border-left:3px solid var(--red);padding-left:12px">Arquitetura da Solução</div>
+  <div class="collapsible-body">
+    <div style="margin-top:16px;margin-bottom:28px">
+      <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto">
+        <!-- Interface Única (centro) — clicável -->
+        <a href="prototipo-interface-unica.html" target="_blank" style="cursor:pointer">
+          <rect x="200" y="125" width="300" height="105" rx="8" fill="#E31B23" opacity="0.08" stroke="#E31B23" stroke-width="1.5"/>
+          <rect x="210" y="135" width="280" height="85" rx="6" fill="#fff" stroke="#E31B23" stroke-width="1" class="svg-hover-card"/>
+          <text x="350" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#E31B23">Interface Única de Vendas</text>
+          <text x="350" y="175" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#666">Camada orquestradora — desenvolvida sob medida</text>
+          <text x="350" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#999">Cadastro · Proposta · Pipeline · Avaliação · Seminovos</text>
+          <text x="350" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#E31B23" opacity="0.5">▶ Clique para abrir o protótipo</text>
+        </a>
+
+        <!-- Vendedor (topo) -->
+        <rect x="270" y="30" width="160" height="50" rx="6" fill="#1a1a1a" stroke="none"/>
+        <text x="350" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#fff">Vendedor</text>
+        <text x="350" y="67" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#ccc">Ponto único de acesso</text>
+        <line x1="350" y1="80" x2="350" y2="125" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <polygon points="345,123 355,123 350,130" fill="#1a1a1a"/>
+
+        <!-- ERP Linx (direita) -->
+        <rect x="570" y="145" width="110" height="60" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+        <text x="625" y="170" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#16a34a">LINX</text>
+        <text x="625" y="184" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#666">ERP · Faturamento</text>
+        <line x1="500" y1="175" x2="570" y2="175" stroke="#16a34a" stroke-width="1.2"/>
+        <polygon points="567,171 567,179 573,175" fill="#16a34a"/>
+        <text x="535" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#16a34a">API</text>
+
+        <!-- Holmes (direita abaixo) -->
+        <rect x="570" y="230" width="110" height="50" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1"/>
+        <text x="625" y="252" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#ca8a04">HOLMES</text>
+        <text x="625" y="266" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#666">Workflows</text>
+        <line x1="450" y1="220" x2="570" y2="250" stroke="#ca8a04" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- Fandi (esquerda) -->
+        <rect x="20" y="120" width="110" height="50" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1"/>
+        <text x="75" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#ca8a04">FANDI</text>
+        <text x="75" y="156" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#666">Financiamento</text>
+        <line x1="130" y1="150" x2="200" y2="165" stroke="#ca8a04" stroke-width="1.2"/>
+        <polygon points="197,162 197,170 203,166" fill="#ca8a04"/>
+        <text x="165" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#ca8a04">API</text>
+
+        <!-- IHS (esquerda abaixo) -->
+        <rect x="20" y="190" width="110" height="50" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+        <text x="75" y="212" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#16a34a">IHS</text>
+        <text x="75" y="226" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#666">Consórcio Honda</text>
+        <line x1="130" y1="210" x2="200" y2="190" stroke="#16a34a" stroke-width="1.2"/>
+        <polygon points="197,187 197,195 203,191" fill="#16a34a"/>
+        <text x="165" y="205" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#16a34a">API</text>
+
+        <!-- Sigma (esquerda embaixo) -->
+        <rect x="20" y="260" width="110" height="50" rx="6" fill="#f4f4f5" stroke="#999" stroke-width="1"/>
+        <text x="75" y="282" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#666">SIGMA</text>
+        <text x="75" y="296" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#999">CRM Consórcio</text>
+        <line x1="130" y1="280" x2="200" y2="210" stroke="#999" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- Syonet (eliminado) -->
+        <rect x="170" y="280" width="110" height="50" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+        <text x="225" y="300" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#dc2626" opacity="0.6" text-decoration="line-through">SYONET</text>
+        <text x="225" y="316" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#dc2626" opacity="0.5">Eliminado → absorvido</text>
+        <line x1="225" y1="280" x2="300" y2="220" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2,3" opacity="0.3"/>
+
+        <!-- Bússola (eliminado) -->
+        <rect x="295" y="280" width="110" height="50" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+        <text x="350" y="300" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#dc2626" opacity="0.6" text-decoration="line-through">BÚSSOLA</text>
+        <text x="350" y="316" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#dc2626" opacity="0.5">Eliminado → absorvido</text>
+        <line x1="350" y1="280" x2="350" y2="220" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2,3" opacity="0.3"/>
+
+        <!-- Pitom (eliminado) -->
+        <rect x="420" y="280" width="110" height="50" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+        <text x="475" y="300" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#dc2626" opacity="0.6" text-decoration="line-through">PITOM</text>
+        <text x="475" y="316" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#dc2626" opacity="0.5">Eliminado → absorvido</text>
+        <line x1="475" y1="280" x2="400" y2="220" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2,3" opacity="0.3"/>
+
+        <!-- Legenda (2 linhas) -->
+        <rect x="130" y="360" width="10" height="10" rx="2" fill="#E31B23" opacity="0.15" stroke="#E31B23" stroke-width="0.5"/>
+        <text x="145" y="369" font-family="Inter,sans-serif" font-size="9" fill="#666">Desenvolver</text>
+        <rect x="230" y="360" width="10" height="10" rx="2" fill="#f0fdf4" stroke="#16a34a" stroke-width="0.5"/>
+        <text x="245" y="369" font-family="Inter,sans-serif" font-size="9" fill="#666">Protagonista (manter)</text>
+        <rect x="395" y="360" width="10" height="10" rx="2" fill="#fefce8" stroke="#ca8a04" stroke-width="0.5"/>
+        <text x="410" y="369" font-family="Inter,sans-serif" font-size="9" fill="#666">Relevante (integrar)</text>
+        <rect x="130" y="382" width="10" height="10" rx="2" fill="#f4f4f5" stroke="#999" stroke-width="0.5"/>
+        <text x="145" y="391" font-family="Inter,sans-serif" font-size="9" fill="#666">A analisar</text>
+        <rect x="230" y="382" width="10" height="10" rx="2" fill="#fef2f2" stroke="#dc2626" stroke-width="0.5" stroke-dasharray="2,1"/>
+        <text x="245" y="391" font-family="Inter,sans-serif" font-size="9" fill="#dc2626">Eliminado (absorvido pela Interface Única)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- MVP -->
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="border-left:3px solid var(--red);padding-left:12px;margin-top:24px">MVP — Entrega Inicial</div>
+  <div class="collapsible-body">
+    <p style="font-size:13px;color:var(--text-secondary);margin:16px 0 20px;line-height:1.7">
+      O MVP deve focar nos 3 processos que geram maior impacto imediato na operação, atacando as dores mais críticas identificadas nas reuniões com as equipes.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px">
+      <div class="card card-accent" style="position:relative">
+        <div style="position:absolute;top:12px;right:12px"><span class="c c-crit" style="font-size:10px">Prioridade 1</span></div>
+        <h3 style="margin-top:8px">Cadastro Unificado</h3>
+        <p style="margin-top:8px">Cadastro único com validação de CPF, deduplicação automática e enriquecimento progressivo. Elimina os 70% de erro na base do Syonet e impede cadastros duplicados entre vendedores.</p>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--text-muted)">Dor que resolve</div>
+          <div style="font-size:12px;color:var(--text);margin-top:2px">70% de erro cadastral · Duplicidade · Retrabalho</div>
+        </div>
+      </div>
+      <div class="card card-accent" style="position:relative">
+        <div style="position:absolute;top:12px;right:12px"><span class="c c-crit" style="font-size:10px">Prioridade 2</span></div>
+        <h3 style="margin-top:8px">Proposta → Linx</h3>
+        <p style="margin-top:8px">Geração de proposta comercial com envio automático para o Linx via API. Elimina os 4 passos manuais do faturamento de seminovas, consolidando o fluxo inteiro dentro da Interface Única.</p>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--text-muted)">Dor que resolve</div>
+          <div style="font-size:12px;color:var(--text);margin-top:2px">4 passos para faturar · Redigitação · Risco de erro</div>
+        </div>
+      </div>
+      <div class="card card-accent" style="position:relative">
+        <div style="position:absolute;top:12px;right:12px"><span class="c c-crit" style="font-size:10px">Prioridade 3</span></div>
+        <h3 style="margin-top:8px">Integração Fandi</h3>
+        <p style="margin-top:8px">Consulta de financiamento e simulação de condições diretamente na Interface Única, sem que o vendedor precise abrir o Fandi. Status de aprovação em tempo real.</p>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;color:var(--text-muted)">Dor que resolve</div>
+          <div style="font-size:12px;color:var(--text);margin-top:2px">Troca de sistema · Redigitação de dados do cliente</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O que muda -->
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="border-left:3px solid var(--red);padding-left:12px;margin-top:24px">Impacto Esperado</div>
+  <div class="collapsible-body">
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:16px 0 28px">
+      <div style="padding:20px 24px;background:var(--white);border-right:1px solid var(--border);border-bottom:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px">Sistemas que o vendedor acessa</div>
+        <div style="display:flex;align-items:baseline;gap:12px">
+          <span style="font-size:28px;font-weight:700;color:#dc2626">5</span>
+          <span style="font-size:16px;color:var(--text-muted)">→</span>
+          <span style="font-size:28px;font-weight:700;color:#16a34a">1</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">Syonet + Linx + Fandi + Bússola + Pitom + Holmes → Interface Única (Bússola e Pitom eliminados)</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--white);border-bottom:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px">Passos para faturar (seminovas)</div>
+        <div style="display:flex;align-items:baseline;gap:12px">
+          <span style="font-size:28px;font-weight:700;color:#dc2626">4</span>
+          <span style="font-size:16px;color:var(--text-muted)">→</span>
+          <span style="font-size:28px;font-weight:700;color:#16a34a">1</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">Interface Única gera proposta e envia direto ao Linx via API</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--white);border-right:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px">Erro cadastral na base</div>
+        <div style="display:flex;align-items:baseline;gap:12px">
+          <span style="font-size:28px;font-weight:700;color:#dc2626">70%</span>
+          <span style="font-size:16px;color:var(--text-muted)">→</span>
+          <span style="font-size:28px;font-weight:700;color:#16a34a">&lt;5%</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">Validação de CPF, deduplicação e campos obrigatórios na origem</div>
+      </div>
+      <div style="padding:20px 24px;background:var(--white)">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px">Redigitação de dados do cliente</div>
+        <div style="display:flex;align-items:baseline;gap:12px">
+          <span style="font-size:28px;font-weight:700;color:#dc2626">5x</span>
+          <span style="font-size:16px;color:var(--text-muted)">→</span>
+          <span style="font-size:28px;font-weight:700;color:#16a34a">1x</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">Cadastro uma vez, propagação automática para todos os sistemas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Princípios -->
+  <div class="section-title collapsible" onclick="toggleCollapse(this)" style="border-left:3px solid var(--red);padding-left:12px;margin-top:24px">Princípios da Solução</div>
+  <div class="collapsible-body">
+    <div class="cards" style="margin-top:16px;grid-template-columns:repeat(3,1fr)">
+      <div class="card">
+        <h3>Orquestrar, não substituir</h3>
+        <p>A Interface Única não substitui Linx, Fandi ou IHS. Ela os orquestra nos bastidores via API, mantendo cada sistema em sua função homologada.</p>
+      </div>
+      <div class="card">
+        <h3>Qualidade na origem</h3>
+        <p>Validação de dados no momento do cadastro — CPF, deduplicação, campos obrigatórios. O erro não propaga porque não existe.</p>
+      </div>
+      <div class="card">
+        <h3>Mobile-first</h3>
+        <p>Vendedores operam no salão. A solução deve funcionar em tablet e celular com a mesma eficiência do desktop.</p>
+      </div>
+      <div class="card">
+        <h3>Multi-filial desde o dia 1</h3>
+        <p>Grupo Linhares opera em múltiplas regionais (Ceará, Bahia). A arquitetura deve suportar permissões, visões e regras por filial.</p>
+      </div>
+      <div class="card">
+        <h3>Dados confiáveis</h3>
+        <p>Uma única fonte de verdade para métricas de vendas. Elimina a divergência entre sistemas dispersos e planilhas Excel. Bússola e Pitom deixam de existir como fontes paralelas.</p>
+      </div>
+      <div class="card">
+        <h3>Evolução incremental</h3>
+        <p>MVP com 3 processos críticos. Funcionalidades adicionais (OCR, catálogo digital, automação de cadência) entram em fases seguintes.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════ ABA ROADMAP ═══════ -->
+<div class="section" id="roadmap">
+
+  <!-- Header + Toggle -->
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+    <div class="section-title" style="margin:0;border:none;padding:0">Roadmap de Desenvolvimento</div>
+    <div class="rm-toggle">
+      <button class="fbtn active" onclick="rmSetMode('otimista',this)">⚡ Otimista</button>
+      <button class="fbtn" onclick="rmSetMode('realista',this)">🎯 Realista (+50%)</button>
+    </div>
+  </div>
+  <div class="rm-hint" id="rm-hint">Sprints de 2 semanas · 24 semanas total · 4 releases</div>
+
+  <!-- Sub-tabs -->
+  <div class="rm-tabs">
+    <button class="rm-tab active" onclick="rmShowTab('rm-visao',this)">Visão Geral</button>
+    <button class="rm-tab" onclick="rmShowTab('rm-mvp',this)">MVP</button>
+    <button class="rm-tab" onclick="rmShowTab('rm-sprints',this)">Sprints</button>
+    <button class="rm-tab" onclick="rmShowTab('rm-crono',this)">Cronograma</button>
+  </div>
+
+  <!-- ──── TAB: Visão Geral ──── -->
+  <div class="rm-panel active" id="rm-visao">
+
+    <!-- Stats -->
+    <div class="rm-stats" id="rm-stats">
+      <div class="rm-stat"><div class="num num-red" id="rm-sprints">12</div><div class="lbl">Sprints</div></div>
+      <div class="rm-stat"><div class="num num-dark" id="rm-weeks">24</div><div class="lbl">Semanas</div></div>
+      <div class="rm-stat"><div class="num" style="color:var(--green)">4</div><div class="lbl">Releases</div></div>
+      <div class="rm-stat"><div class="num num-dark">48</div><div class="lbl">Requisitos</div></div>
+    </div>
+
+    <!-- Releases overview -->
+    <div class="section-title" style="margin-top:20px">Releases</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:16px 0 20px">
+      <div style="padding:16px 20px;background:var(--white);border-right:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-muted)">Release 1 — MVP</div>
+        <div class="rm-rel-val" style="font-size:20px;font-weight:700;color:var(--red);margin-top:4px">6 sem</div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">Sprints 1–3 · Cadastro + Proposta + Fandi</div>
+      </div>
+      <div style="padding:16px 20px;background:var(--white);border-right:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-muted)">Release 2 — Pipeline</div>
+        <div class="rm-rel-val" style="font-size:20px;font-weight:700;color:var(--blue);margin-top:4px">6 sem</div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">Sprints 4–6 · Pipeline + Pagamentos + Seminovos</div>
+      </div>
+      <div style="padding:16px 20px;background:var(--white);border-right:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-muted)">Release 3 — Integrações</div>
+        <div class="rm-rel-val" style="font-size:20px;font-weight:700;color:#7c3aed;margin-top:4px">6 sem</div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">Sprints 7–9 · Holmes + IHS + Gestor</div>
+      </div>
+      <div style="padding:16px 20px;background:var(--white)">
+        <div style="font-size:11px;color:var(--text-muted)">Release 4 — Escala</div>
+        <div class="rm-rel-val" style="font-size:20px;font-weight:700;color:var(--green);margin-top:4px">6 sem</div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">Sprints 10–12 · Multi-filial + Mobile + Go-Live</div>
+      </div>
+    </div>
+
+    <!-- Critérios de sucesso -->
+    <div class="section-title" style="margin-top:24px">Critérios de Sucesso por Release</div>
+    <div class="note" style="margin:16px 0 20px">
+      <span style="color:var(--red);font-weight:600">MVP</span> — Vendedor faz venda do zero sem abrir outro sistema. Erro cadastral &lt; 10%.<br>
+      <span style="color:var(--blue);font-weight:600">Release 2</span> — Pipeline com 8 etapas. Bússola e Pitom desligados.<br>
+      <span style="font-weight:600;color:#7c3aed">Release 3</span> — 100% aprovações via Holmes. Consórcio IHS integrado.<br>
+      <span style="color:var(--green);font-weight:600">Release 4</span> — 3 filiais operando. Syonet desligado. Sistema é a única interface.
+    </div>
+
+    <!-- Timeline resumida -->
+    <div class="section-title" style="margin-top:24px">Timeline Resumida</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0">
+      <div class="card" style="border-top:3px solid var(--red);text-align:center">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase">Fase 1</div>
+        <div style="font-size:15px;font-weight:700;margin:8px 0 4px">Fundação</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Cadastro · Proposta · Fandi</div>
+        <div style="margin-top:8px;font-size:11px;color:var(--red);font-weight:600">→ MVP em produção</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--blue);text-align:center">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase">Fase 2</div>
+        <div style="font-size:15px;font-weight:700;margin:8px 0 4px">Expansão</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Pipeline · Pagamentos · Seminovos</div>
+        <div style="margin-top:8px;font-size:11px;color:var(--blue);font-weight:600">→ Bússola/Pitom off</div>
+      </div>
+      <div class="card" style="border-top:3px solid #7c3aed;text-align:center">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase">Fase 3</div>
+        <div style="font-size:15px;font-weight:700;margin:8px 0 4px">Integrações</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Holmes · IHS · Dashboard</div>
+        <div style="margin-top:8px;font-size:11px;color:#7c3aed;font-weight:600">→ Aprovações 100%</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--green);text-align:center">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase">Fase 4</div>
+        <div style="font-size:15px;font-weight:700;margin:8px 0 4px">Escala</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Multi-filial · Mobile · Go-Live</div>
+        <div style="margin-top:8px;font-size:11px;color:var(--green);font-weight:600">→ Syonet off</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──── TAB: MVP ──── -->
+  <div class="rm-panel" id="rm-mvp">
+
+    <div class="section-title" style="border-left:3px solid var(--red);padding-left:12px;margin-top:8px">MVP — Minimum Viable Product</div>
+    <p class="rm-mvp-sub" style="font-size:12px;color:var(--text-muted);margin:12px 0 16px">Sprints 1–3 · 6 semanas · Release em produção ao final</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:20px">
+      <div style="padding:16px 20px;background:var(--white);border-right:1px solid var(--border);border-left:3px solid var(--red)">
+        <div style="font-size:11px;color:var(--text-muted)">Dor #1 que resolve</div>
+        <div style="font-size:18px;font-weight:700;margin-top:4px">70% → &lt;5%</div>
+        <div style="font-size:11px;color:var(--text-secondary)">Erro cadastral na base</div>
+      </div>
+      <div style="padding:16px 20px;background:var(--white);border-right:1px solid var(--border);border-left:3px solid var(--red)">
+        <div style="font-size:11px;color:var(--text-muted)">Dor #2 que resolve</div>
+        <div style="font-size:18px;font-weight:700;margin-top:4px">4 → 1</div>
+        <div style="font-size:11px;color:var(--text-secondary)">Passos para faturar</div>
+      </div>
+      <div style="padding:16px 20px;background:var(--white);border-left:3px solid var(--red)">
+        <div style="font-size:11px;color:var(--text-muted)">Dor #3 que resolve</div>
+        <div style="font-size:18px;font-weight:700;margin-top:4px">5x → 1x</div>
+        <div style="font-size:11px;color:var(--text-secondary)">Redigitação de dados</div>
+      </div>
+    </div>
+
+    <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card card-accent">
+        <h3><span class="c c-crit">Sprint 1</span> Cadastro Unificado</h3>
+        <p>Base única com validação de CPF, deduplicação automática e campos obrigatórios na origem. Substitui o cadastro do Syonet.</p>
+      </div>
+      <div class="card card-accent">
+        <h3><span class="c c-crit">Sprint 2</span> Proposta → Linx</h3>
+        <p>Geração de proposta com envio automático ao ERP Linx via API. Elimina os 4 passos manuais do faturamento.</p>
+      </div>
+      <div class="card card-accent">
+        <h3><span class="c c-crit">Sprint 3</span> Integração Fandi</h3>
+        <p>Simulação de financiamento sem sair da Interface Única. Preenche uma vez, envia ao Fandi, retorna condições em tempo real.</p>
+      </div>
+    </div>
+
+    <div class="note" style="border-left-color:var(--green);margin-top:20px">
+      <b>Após o MVP:</b> Vendedor abre a Interface Única → cadastra cliente com CPF → seleciona moto → monta proposta → simula financiamento → envia ao Linx → fatura. <b>Tudo em uma tela, sem trocar de sistema.</b>
+    </div>
+
+    <!-- Sprints detalhados do MVP -->
+    <div class="section-title" style="margin-top:24px;border-left:3px solid var(--red);padding-left:12px">Detalhamento dos Sprints MVP</div>
+    <div class="rm-timeline" style="margin-top:16px">
+      <div class="rm-phase">
+        <div class="rm-phase-dot" style="border-color:var(--red);background:var(--red)"></div>
+        <div class="rm-phase-label" style="color:var(--red)">Release 1 — MVP <span class="rm-phase-tag rm-phase-tag-item" style="background:var(--red-light);color:var(--red)">Semanas 1–6</span></div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--red-light);color:var(--red)">S1</div><div class="rm-sprint-title"><strong>Fundação + Cadastro Unificado</strong><span class="rm-date">Sem 1–2 · Jul 01 – Jul 14</span></div><div class="rm-sprint-meta">34 pts · 12 tasks</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Backend</h5><div class="rm-task"><strong>Setup do projeto</strong> — Monorepo, CI/CD, Docker<span class="pts">5 pts</span></div><div class="rm-task"><strong>Schema do banco</strong> — Clientes, veículos, vendedores, filiais<span class="pts">5 pts</span></div><div class="rm-task"><strong>Autenticação</strong> — JWT + roles + refresh token<span class="pts">3 pts</span></div><div class="rm-task"><strong>API Clientes</strong> — CRUD + busca CPF + deduplicação<span class="pts">5 pts</span></div><div class="rm-task"><strong>Validação CPF</strong> — Receita Federal + formatação<span class="pts">3 pts</span></div></div><div><h5>Frontend</h5><div class="rm-task"><strong>Design System</strong> — Componentes base<span class="pts">5 pts</span></div><div class="rm-task"><strong>Layout principal</strong> — Sidebar, header, navegação<span class="pts">3 pts</span></div><div class="rm-task"><strong>Tela de cadastro</strong> — CPF auto-fill + deduplicação visual<span class="pts">3 pts</span></div><div class="rm-task"><strong>Login</strong> — Autenticação + redirecionamento<span class="pts">2 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ Sistema base rodando</strong> — Login + cadastro + CPF funcional</div><div class="rm-deliv"><strong>✅ Ambiente de homologação</strong> — acessível para testes</div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--red-light);color:var(--red)">S2</div><div class="rm-sprint-title"><strong>Catálogo + Proposta + API Linx</strong><span class="rm-date">Sem 3–4 · Jul 15 – Jul 28</span></div><div class="rm-sprint-meta">38 pts · 11 tasks</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Backend</h5><div class="rm-task"><strong>API Veículos</strong> — CRUD, catálogo 0km, filtros<span class="pts">5 pts</span></div><div class="rm-task"><strong>API Propostas</strong> — Cálculos, descontos, PDF<span class="pts">5 pts</span></div><div class="rm-task"><strong>Integração Linx</strong> — Envio de proposta via API REST<span class="pts">8 pts</span></div><div class="rm-task"><strong>Sync Linx</strong> — Polling de status + retry<span class="pts">3 pts</span></div><h5 style="margin-top:12px">Dependências</h5><div class="rm-dep">⚠ Credenciais da API Linx (Grupo Linhares)</div><div class="rm-dep">⚠ Documentação dos endpoints Linx</div></div><div><h5>Frontend</h5><div class="rm-task"><strong>Catálogo de motos</strong> — Grid, filtros, abas novos/seminovos<span class="pts">5 pts</span></div><div class="rm-task"><strong>Tela de proposta</strong> — Cálculos em tempo real<span class="pts">5 pts</span></div><div class="rm-task"><strong>PDF da proposta</strong> — Geração client-side<span class="pts">3 pts</span></div><div class="rm-task"><strong>Fluxo venda à vista</strong> — Wizard completo<span class="pts">4 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ Venda à vista ponta a ponta</strong></div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--red-light);color:var(--red)">S3</div><div class="rm-sprint-title"><strong>Integração Fandi + Release MVP</strong><span class="rm-date">Sem 5–6 · Jul 29 – Ago 11</span></div><div class="rm-sprint-meta">36 pts · 10 tasks</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Backend</h5><div class="rm-task"><strong>Integração Fandi</strong> — Envio + simulação<span class="pts">8 pts</span></div><div class="rm-task"><strong>Multi-banco</strong> — Propostas de diferentes bancos<span class="pts">5 pts</span></div><div class="rm-task"><strong>Status em tempo real</strong> — Webhook/polling<span class="pts">3 pts</span></div><h5 style="margin-top:12px">Dependências</h5><div class="rm-dep">⚠ Credenciais da API Fandi</div><div class="rm-dep">⚠ Sandbox Fandi para testes</div></div><div><h5>Frontend + Release</h5><div class="rm-task"><strong>Tela de financiamento</strong> — Simulador + comparativo<span class="pts">5 pts</span></div><div class="rm-task"><strong>Fluxo com financiamento</strong> — Wizard estendido<span class="pts">3 pts</span></div><div class="rm-task"><strong>Testes E2E</strong> — Fluxos completos<span class="pts">5 pts</span></div><div class="rm-task"><strong>Deploy produção</strong> — Setup + migração<span class="pts">5 pts</span></div><div class="rm-task"><strong>Treinamento</strong> — Manual + sessão piloto<span class="pts">2 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>🚀 MVP EM PRODUÇÃO</strong></div><div class="rm-deliv"><strong>✅ Piloto</strong> — 5 vendedores em Fortaleza</div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──── TAB: Sprints ──── -->
+  <div class="rm-panel" id="rm-sprints">
+
+    <div class="section-title" style="border-left:3px solid var(--red);padding-left:12px;margin-top:8px">Sprints Quinzenais</div>
+    <p class="rm-sprints-sub" style="font-size:12px;color:var(--text-muted);margin:12px 0 16px">12 sprints de 2 semanas cada, organizados em 4 releases. Clique em cada sprint para ver o detalhamento.</p>
+
+    <div class="rm-timeline">
+
+      <!-- Release 1 - MVP -->
+      <div class="rm-phase">
+        <div class="rm-phase-dot" style="border-color:var(--red);background:var(--red)"></div>
+        <div class="rm-phase-label" style="color:var(--red)">Release 1 — MVP <span class="rm-phase-tag rm-phase-tag-item" style="background:var(--red-light);color:var(--red)">Semanas 1–6</span></div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--red-light);color:var(--red)">S1</div><div class="rm-sprint-title"><strong>Fundação + Cadastro Unificado</strong><span class="rm-date">Sem 1–2 · Jul 01 – Jul 14</span></div><div class="rm-sprint-meta">34 pts · 12 tasks</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Backend</h5><div class="rm-task"><strong>Setup do projeto</strong> — Monorepo, CI/CD, Docker<span class="pts">5 pts</span></div><div class="rm-task"><strong>Schema do banco</strong> — Clientes, veículos, vendedores, filiais<span class="pts">5 pts</span></div><div class="rm-task"><strong>Autenticação</strong> — JWT + roles + refresh token<span class="pts">3 pts</span></div><div class="rm-task"><strong>API Clientes</strong> — CRUD + busca CPF + deduplicação<span class="pts">5 pts</span></div><div class="rm-task"><strong>Validação CPF</strong> — Receita Federal + formatação<span class="pts">3 pts</span></div></div><div><h5>Frontend</h5><div class="rm-task"><strong>Design System</strong> — Componentes base<span class="pts">5 pts</span></div><div class="rm-task"><strong>Layout principal</strong> — Sidebar, header, navegação<span class="pts">3 pts</span></div><div class="rm-task"><strong>Tela de cadastro</strong> — CPF auto-fill + deduplicação visual<span class="pts">3 pts</span></div><div class="rm-task"><strong>Login</strong> — Autenticação + redirecionamento<span class="pts">2 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ Sistema base rodando</strong> — Login + cadastro + CPF funcional</div><div class="rm-deliv"><strong>✅ Ambiente de homologação</strong> — acessível para testes</div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--red-light);color:var(--red)">S2</div><div class="rm-sprint-title"><strong>Catálogo + Proposta + API Linx</strong><span class="rm-date">Sem 3–4 · Jul 15 – Jul 28</span></div><div class="rm-sprint-meta">38 pts · 11 tasks</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Backend</h5><div class="rm-task"><strong>API Veículos</strong> — CRUD, catálogo 0km, filtros<span class="pts">5 pts</span></div><div class="rm-task"><strong>API Propostas</strong> — Cálculos, descontos, PDF<span class="pts">5 pts</span></div><div class="rm-task"><strong>Integração Linx</strong> — Envio de proposta via API REST<span class="pts">8 pts</span></div><div class="rm-task"><strong>Sync Linx</strong> — Polling de status + retry<span class="pts">3 pts</span></div><h5 style="margin-top:12px">Dependências</h5><div class="rm-dep">⚠ Credenciais da API Linx (Grupo Linhares)</div><div class="rm-dep">⚠ Documentação dos endpoints Linx</div></div><div><h5>Frontend</h5><div class="rm-task"><strong>Catálogo de motos</strong> — Grid, filtros, abas novos/seminovos<span class="pts">5 pts</span></div><div class="rm-task"><strong>Tela de proposta</strong> — Cálculos em tempo real<span class="pts">5 pts</span></div><div class="rm-task"><strong>PDF da proposta</strong> — Geração client-side<span class="pts">3 pts</span></div><div class="rm-task"><strong>Fluxo venda à vista</strong> — Wizard completo<span class="pts">4 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ Venda à vista ponta a ponta</strong></div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--red-light);color:var(--red)">S3</div><div class="rm-sprint-title"><strong>Integração Fandi + Release MVP</strong><span class="rm-date">Sem 5–6 · Jul 29 – Ago 11</span></div><div class="rm-sprint-meta">36 pts · 10 tasks</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Backend</h5><div class="rm-task"><strong>Integração Fandi</strong> — Envio + simulação<span class="pts">8 pts</span></div><div class="rm-task"><strong>Multi-banco</strong> — Propostas de diferentes bancos<span class="pts">5 pts</span></div><div class="rm-task"><strong>Status em tempo real</strong> — Webhook/polling<span class="pts">3 pts</span></div><h5 style="margin-top:12px">Dependências</h5><div class="rm-dep">⚠ Credenciais da API Fandi</div><div class="rm-dep">⚠ Sandbox Fandi para testes</div></div><div><h5>Frontend + Release</h5><div class="rm-task"><strong>Tela de financiamento</strong> — Simulador + comparativo<span class="pts">5 pts</span></div><div class="rm-task"><strong>Fluxo com financiamento</strong> — Wizard estendido<span class="pts">3 pts</span></div><div class="rm-task"><strong>Testes E2E</strong> — Fluxos completos<span class="pts">5 pts</span></div><div class="rm-task"><strong>Deploy produção</strong> — Setup + migração<span class="pts">5 pts</span></div><div class="rm-task"><strong>Treinamento</strong> — Manual + sessão piloto<span class="pts">2 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>🚀 MVP EM PRODUÇÃO</strong></div><div class="rm-deliv"><strong>✅ Piloto</strong> — 5 vendedores em Fortaleza</div></div></div></div>
+        </div>
+      </div>
+
+      <!-- Release 2 - Pipeline -->
+      <div class="rm-phase">
+        <div class="rm-phase-dot" style="border-color:var(--blue);background:var(--blue)"></div>
+        <div class="rm-phase-label" style="color:var(--blue)">Release 2 — Pipeline Completo <span class="rm-phase-tag rm-phase-tag-item" style="background:var(--blue-bg);color:var(--blue)">Semanas 7–12</span></div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--blue-bg);color:var(--blue)">S4</div><div class="rm-sprint-title"><strong>Pipeline de 8 Etapas + Dashboard Vendedor</strong><span class="rm-date">Sem 7–8 · Ago 12 – Ago 25</span></div><div class="rm-sprint-meta">36 pts</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Funcionalidades</h5><div class="rm-task"><strong>Pipeline kanban</strong> — 8 etapas com drag & drop<span class="pts">8 pts</span></div><div class="rm-task"><strong>Step-skipping inteligente</strong> — Pular etapas por fluxo<span class="pts">5 pts</span></div><div class="rm-task"><strong>Dashboard do vendedor</strong> — Métricas, pipeline, atividade<span class="pts">5 pts</span></div><div class="rm-task"><strong>Notificações</strong> — Status + aprovações pendentes<span class="pts">3 pts</span></div></div><div><h5>Técnico</h5><div class="rm-task"><strong>Schema vendas</strong> — Negociações, etapas, histórico<span class="pts">5 pts</span></div><div class="rm-task"><strong>API Pipeline</strong> — CRUD deals, movimentação, filtros<span class="pts">5 pts</span></div><div class="rm-task"><strong>SLA por etapa</strong> — Tempo máximo + alertas<span class="pts">3 pts</span></div><div class="rm-task"><strong>Drag & drop</strong> — Movimentação visual<span class="pts">2 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ Pipeline visual</strong> — Kanban com 8 etapas</div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--blue-bg);color:var(--blue)">S5</div><div class="rm-sprint-title"><strong>Pagamentos + Seminovos</strong><span class="rm-date">Sem 9–10 · Ago 26 – Set 08</span></div><div class="rm-sprint-meta">34 pts</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Pagamentos</h5><div class="rm-task"><strong>Terminal de pagamentos</strong> — PIX, cartão, transferência<span class="pts">8 pts</span></div><div class="rm-task"><strong>PIX integrado</strong> — QR code + confirmação<span class="pts">5 pts</span></div><div class="rm-task"><strong>Conciliação</strong> — Match pagamento vs. proposta<span class="pts">5 pts</span></div></div><div><h5>Seminovos</h5><div class="rm-task"><strong>Fluxo veículo + troca</strong> — Avaliação + cálculo<span class="pts">5 pts</span></div><div class="rm-task"><strong>Avaliação de seminovo</strong> — Fotos, FIPE (absorve Pitom)<span class="pts">5 pts</span></div><div class="rm-task"><strong>Gestão de seminovos</strong> — Estoque, margens (absorve Bússola)<span class="pts">6 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ Terminal de pagamentos</strong></div><div class="rm-deliv"><strong>✅ Seminovos</strong> — Pitom e Bússola absorvidos</div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--blue-bg);color:var(--blue)">S6</div><div class="rm-sprint-title"><strong>5 Fluxos de Venda + Release 2</strong><span class="rm-date">Sem 11–12 · Set 09 – Set 22</span></div><div class="rm-sprint-meta">32 pts</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>5 Fluxos</h5><div class="rm-task"><strong>À vista</strong> — Validação + testes E2E<span class="pts">2 pts</span></div><div class="rm-task"><strong>À vista + veículo</strong> — Com troca integrada<span class="pts">3 pts</span></div><div class="rm-task"><strong>Financiamento</strong> — Fandi + Linx orquestrados<span class="pts">3 pts</span></div><div class="rm-task"><strong>Financiamento + veículo</strong> — Troca + financiamento<span class="pts">3 pts</span></div><div class="rm-task"><strong>Consórcio</strong> — Preparação para IHS<span class="pts">3 pts</span></div></div><div><h5>Qualidade & Release</h5><div class="rm-task"><strong>Testes E2E</strong> — 5 fluxos com dados reais<span class="pts">5 pts</span></div><div class="rm-task"><strong>Auditoria de segurança</strong> — Pentest, LGPD<span class="pts">5 pts</span></div><div class="rm-task"><strong>Release 2 em produção</strong><span class="pts">5 pts</span></div><div class="rm-task"><strong>Desligar Bússola e Pitom</strong><span class="pts">3 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>🚀 RELEASE 2 EM PRODUÇÃO</strong></div><div class="rm-deliv"><strong>🗑 Bússola e Pitom desligados</strong></div></div></div></div>
+        </div>
+      </div>
+
+      <!-- Release 3 - Integrações -->
+      <div class="rm-phase">
+        <div class="rm-phase-dot" style="border-color:#7c3aed;background:#7c3aed"></div>
+        <div class="rm-phase-label" style="color:#7c3aed">Release 3 — Integrações Completas <span class="rm-phase-tag rm-phase-tag-item" style="background:#f5f3ff;color:#7c3aed">Semanas 13–18</span></div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:#f5f3ff;color:#7c3aed">S7</div><div class="rm-sprint-title"><strong>Holmes (Workflows de Aprovação)</strong><span class="rm-date">Sem 13–14 · Set 23 – Out 06</span></div><div class="rm-sprint-meta">34 pts</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Funcionalidades</h5><div class="rm-task"><strong>API Holmes</strong> — Workflow de aprovação<span class="pts">8 pts</span></div><div class="rm-task"><strong>Painel de aprovações</strong> — Pendências com contexto<span class="pts">5 pts</span></div><div class="rm-task"><strong>Notificações Holmes</strong> — Push para aprovações<span class="pts">3 pts</span></div></div><div><h5>Funcionalidades</h5><div class="rm-task"><strong>Anexos digitais</strong> — Upload no Holmes<span class="pts">5 pts</span></div><div class="rm-task"><strong>Histórico de aprovações</strong> — Timeline completa<span class="pts">3 pts</span></div><div class="rm-task"><strong>SLA de aprovação</strong> — Escalação automática<span class="pts">3 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ Fluxo de aprovação via Holmes</strong></div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:#f5f3ff;color:#7c3aed">S8</div><div class="rm-sprint-title"><strong>IHS (Consórcio Honda) + Sigma</strong><span class="rm-date">Sem 15–16 · Out 07 – Out 20</span></div><div class="rm-sprint-meta">32 pts</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Funcionalidades</h5><div class="rm-task"><strong>Integração IHS</strong> — Cotas, contemplações<span class="pts">8 pts</span></div><div class="rm-task"><strong>Integração Sigma</strong> — CRM consórcio<span class="pts">5 pts</span></div><div class="rm-task"><strong>Fluxo consórcio completo</strong><span class="pts">5 pts</span></div></div><div><h5>Funcionalidades</h5><div class="rm-task"><strong>Relatórios de consórcio</strong><span class="pts">3 pts</span></div><div class="rm-task"><strong>Alertas de contemplação</strong><span class="pts">3 pts</span></div><div class="rm-task"><strong>Testes de integração</strong> — E2E<span class="pts">5 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ Consórcio integrado</strong> — IHS + Sigma</div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:#f5f3ff;color:#7c3aed">S9</div><div class="rm-sprint-title"><strong>Dashboard Gerencial + Release 3</strong><span class="rm-date">Sem 17–18 · Out 21 – Nov 03</span></div><div class="rm-sprint-meta">34 pts</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Funcionalidades</h5><div class="rm-task"><strong>Dashboard gerencial</strong> — KPIs, ranking, faturamento<span class="pts">8 pts</span></div><div class="rm-task"><strong>Filtros avançados</strong> — Loja, vendedor, período<span class="pts">3 pts</span></div><div class="rm-task"><strong>Metas & acompanhamento</strong><span class="pts">5 pts</span></div><div class="rm-task"><strong>Alertas inteligentes</strong><span class="pts">3 pts</span></div></div><div><h5>Qualidade & Release</h5><div class="rm-task"><strong>Exportação de relatórios</strong> — PDF e Excel<span class="pts">3 pts</span></div><div class="rm-task"><strong>Testes de carga</strong> — 50 usuários<span class="pts">5 pts</span></div><div class="rm-task"><strong>Release 3 em produção</strong><span class="pts">5 pts</span></div><div class="rm-task"><strong>Treinamento gestores</strong><span class="pts">2 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>🚀 RELEASE 3 EM PRODUÇÃO</strong></div></div></div></div>
+        </div>
+      </div>
+
+      <!-- Release 4 - Escala -->
+      <div class="rm-phase">
+        <div class="rm-phase-dot" style="border-color:var(--green);background:var(--green)"></div>
+        <div class="rm-phase-label" style="color:var(--green)">Release 4 — Escala & Go-Live <span class="rm-phase-tag rm-phase-tag-item" style="background:var(--green-bg);color:var(--green)">Semanas 19–24</span></div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--green-bg);color:var(--green)">S10</div><div class="rm-sprint-title"><strong>Multi-filial + Permissões</strong><span class="rm-date">Sem 19–20 · Nov 04 – Nov 17</span></div><div class="rm-sprint-meta">34 pts</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Funcionalidades</h5><div class="rm-task"><strong>Multi-filial</strong> — Isolamento por loja<span class="pts">8 pts</span></div><div class="rm-task"><strong>Permissões granulares</strong> — 5 perfis<span class="pts">5 pts</span></div><div class="rm-task"><strong>Regras por filial</strong> — Margens, aprovadores<span class="pts">5 pts</span></div></div><div><h5>Migração</h5><div class="rm-task"><strong>Migração Bahia</strong> — Dados + config<span class="pts">5 pts</span></div><div class="rm-task"><strong>Migração Maranhão</strong> — Dados + config<span class="pts">5 pts</span></div><div class="rm-task"><strong>Treinamento BA + MA</strong><span class="pts">3 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ 3 filiais operando</strong> — CE, BA e MA</div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--green-bg);color:var(--green)">S11</div><div class="rm-sprint-title"><strong>Mobile + PWA + Catálogo Digital</strong><span class="rm-date">Sem 21–22 · Nov 18 – Dez 01</span></div><div class="rm-sprint-meta">32 pts</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Mobile</h5><div class="rm-task"><strong>PWA</strong> — App instalável + offline<span class="pts">8 pts</span></div><div class="rm-task"><strong>Câmera nativa</strong> — Fotos de seminovos<span class="pts">5 pts</span></div><div class="rm-task"><strong>Catálogo digital</strong> — Link/QR compartilhável<span class="pts">5 pts</span></div></div><div><h5>Otimização</h5><div class="rm-task"><strong>Push notifications</strong><span class="pts">3 pts</span></div><div class="rm-task"><strong>UI mobile-optimized</strong><span class="pts">5 pts</span></div><div class="rm-task"><strong>Performance</strong> — Lighthouse > 90<span class="pts">3 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>✅ App mobile</strong> — PWA com câmera e push</div></div></div></div>
+        </div>
+
+        <div class="rm-sprint"><div class="rm-sprint-hdr" onclick="rmToggle(this)"><div class="rm-sprint-num" style="background:var(--green-bg);color:var(--green)">S12</div><div class="rm-sprint-title"><strong>Go-Live + Desligamento Syonet</strong><span class="rm-date">Sem 23–24 · Dez 02 – Dez 15</span></div><div class="rm-sprint-meta">30 pts</div><span class="rm-sprint-chevron">▾</span></div>
+          <div class="rm-sprint-body"><div class="rm-sprint-cols"><div><h5>Go-Live</h5><div class="rm-task"><strong>Migração completa Syonet</strong><span class="pts">8 pts</span></div><div class="rm-task"><strong>Desligamento Syonet</strong><span class="pts">3 pts</span></div><div class="rm-task"><strong>Smoke tests</strong> — Todos os fluxos<span class="pts">3 pts</span></div><div class="rm-task"><strong>Monitoramento reforçado</strong><span class="pts">3 pts</span></div></div><div><h5>Documentação</h5><div class="rm-task"><strong>Documentação técnica</strong><span class="pts">5 pts</span></div><div class="rm-task"><strong>Manual do usuário</strong><span class="pts">3 pts</span></div><div class="rm-task"><strong>Treinamento final</strong> — Presencial<span class="pts">3 pts</span></div><div class="rm-task"><strong>Handover</strong> — TI interna<span class="pts">2 pts</span></div><h5 style="margin-top:12px">Entregáveis</h5><div class="rm-deliv"><strong>🚀 GO-LIVE COMPLETO</strong></div><div class="rm-deliv"><strong>🗑 Syonet desligado</strong></div></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ──── TAB: Cronograma ──── -->
+  <div class="rm-panel" id="rm-crono">
+
+    <div class="section-title" style="border-left:3px solid var(--red);padding-left:12px;margin-top:8px">Cronograma Visual</div>
+    <p class="rm-gantt-sub" style="font-size:12px;color:var(--text-muted);margin:12px 0 4px">Visão consolidada das 24 semanas de desenvolvimento.</p>
+    <div class="rm-gantt tbl-wrap" id="rm-gantt-container" style="margin-top:12px"></div>
+    <div style="display:flex;gap:16px;justify-content:center;margin-top:12px;font-size:11px;color:var(--text-muted)">
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--red);border-radius:2px;vertical-align:middle;margin-right:3px"></span>MVP</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--blue);border-radius:2px;vertical-align:middle;margin-right:3px"></span>Pipeline</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:#7c3aed;border-radius:2px;vertical-align:middle;margin-right:3px"></span>Integrações</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--green);border-radius:2px;vertical-align:middle;margin-right:3px"></span>Escala</span>
+      <span><span style="display:inline-block;width:12px;height:12px;background:var(--red);border-radius:50%;vertical-align:middle;margin-right:3px"></span>Milestone</span>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-line"></div>
+  Solfy · Grupo Linhares · Junho 2026
+</div>
+
+<script>
+function go(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filtReq(type, btn) {
+  document.querySelectorAll('.stat-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.req-section').forEach(s => {
+    s.style.display = (type === 'all' || s.dataset.reqType === type) ? '' : 'none';
+  });
+}
+
+function toggleCollapse(el) {
+  el.classList.toggle('collapsed');
+  var body = el.nextElementSibling;
+  if (!body || !body.classList.contains('collapsible-body')) {
+    body = el.parentElement.nextElementSibling;
+  }
+  if (body && body.classList.contains('collapsible-body')) {
+    body.classList.toggle('hidden');
+  }
+}
+
+function filterReqType(type, btn) {
+  document.querySelectorAll('.stat-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const blocks = { func: '.req-func', nfunc: '.req-nfunc', gov: '.req-gov' };
+  if (type === 'all') {
+    Object.values(blocks).forEach(sel => { document.querySelector(sel).style.display = ''; });
+  } else {
+    Object.entries(blocks).forEach(([key, sel]) => {
+      document.querySelector(sel).style.display = (key === type) ? '' : 'none';
+    });
+  }
+}
+
+function showBpmn(id, btn) {
+  document.querySelectorAll('.bpmn-diagram').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.bpmn-selector .fbtn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function filt(cat, btn) {
+  document.querySelectorAll('#rtbl tbody tr').forEach(r => {
+    r.style.display = (cat === 'all' || r.dataset.c === cat) ? '' : 'none';
+  });
+  document.querySelectorAll('.filters .fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ═══════ ROADMAP JS ═══════ */
+function rmShowTab(panelId, btn) {
+  document.querySelectorAll('.rm-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.rm-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+  btn.classList.add('active');
+  // Rebuild gantt when switching to cronograma
+  if (panelId === 'rm-crono') rmBuildGantt(rmCurrentMode);
+}
+
+let rmCurrentMode = 'otimista';
+
+function rmSetMode(mode, btn) {
+  rmCurrentMode = mode;
+  const sprintWeeks = mode === 'otimista' ? 2 : 3;
+  const totalWeeks = mode === 'otimista' ? 24 : 36;
+  const totalSprints = 12;
+
+  // Toggle buttons
+  document.querySelectorAll('.rm-toggle .fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Hint
+  const h = document.getElementById('rm-hint');
+  if (h) h.textContent = `Sprints de ${sprintWeeks} semanas · ${totalWeeks} semanas total · 4 releases`;
+
+  // Stats
+  const ws = document.getElementById('rm-weeks');
+  if (ws) ws.textContent = totalWeeks;
+
+  // Release values
+  const relWeeks = mode === 'otimista' ? 6 : 9;
+  document.querySelectorAll('.rm-rel-val').forEach(el => { el.textContent = relWeeks + ' sem'; });
+
+  // MVP sub
+  const mvpSub = document.querySelector('.rm-mvp-sub');
+  if (mvpSub) mvpSub.textContent = `Sprints 1–3 · ${relWeeks} semanas · Release em produção ao final`;
+
+  // Sprints sub
+  const spSub = document.querySelector('.rm-sprints-sub');
+  if (spSub) spSub.textContent = `12 sprints de ${sprintWeeks} semanas cada, organizados em 4 releases. Clique em cada sprint para ver o detalhamento.`;
+
+  // Gantt sub
+  const gSub = document.querySelector('.rm-gantt-sub');
+  if (gSub) gSub.textContent = `Visão consolidada das ${totalWeeks} semanas de desenvolvimento.`;
+
+  // Phase tags
+  const phases = rmGetPhaseWeeks(mode);
+  const phaseTags = document.querySelectorAll('.rm-phase-tag-item');
+  phases.forEach((p, i) => { if (phaseTags[i]) phaseTags[i].textContent = p; });
+
+  // Sprint dates
+  const dates = rmGetSprintDates(mode);
+  document.querySelectorAll('.rm-date').forEach((el, i) => { if (dates[i]) el.textContent = dates[i]; });
+
+  // Rebuild Gantt
+  rmBuildGantt(mode);
+}
+
+function rmGetPhaseWeeks(mode) {
+  const sw = mode === 'otimista' ? 2 : 3;
+  return [
+    `Semanas 1–${3 * sw}`,
+    `Semanas ${3 * sw + 1}–${6 * sw}`,
+    `Semanas ${6 * sw + 1}–${9 * sw}`,
+    `Semanas ${9 * sw + 1}–${12 * sw}`
+  ];
+}
+
+function rmGetSprintDates(mode) {
+  const sw = mode === 'otimista' ? 14 : 21; // days per sprint
+  const start = new Date(2025, 6, 1); // Jul 1
+  const m = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const dates = [];
+  for (let i = 0; i < 12; i++) {
+    const s = new Date(start.getTime() + i * sw * 86400000);
+    const e = new Date(s.getTime() + (sw - 1) * 86400000);
+    const wStart = Math.floor(i * (mode === 'otimista' ? 2 : 3)) + 1;
+    const wEnd = wStart + (mode === 'otimista' ? 1 : 2);
+    dates.push(`Sem ${wStart}–${wEnd} · ${m[s.getMonth()]} ${String(s.getDate()).padStart(2,'0')} – ${m[e.getMonth()]} ${String(e.getDate()).padStart(2,'0')}`);
+  }
+  return dates;
+}
+
+function rmToggle(hdr) {
+  const body = hdr.nextElementSibling;
+  const chev = hdr.querySelector('.rm-sprint-chevron');
+  if (body.style.display === 'none' || !body.style.display) {
+    body.style.display = 'block';
+    if (chev) chev.textContent = '▴';
+  } else {
+    body.style.display = 'none';
+    if (chev) chev.textContent = '▾';
+  }
+}
+
+const rmGanttRows = [
+  { name: 'S1 · Fundação + Cadastro', phase: 1, start: 0, dur: 1 },
+  { name: 'S2 · Catálogo + Proposta', phase: 1, start: 1, dur: 1 },
+  { name: 'S3 · Fandi + MVP Release', phase: 1, start: 2, dur: 1, ms: '🚀 MVP' },
+  { name: 'S4 · Pipeline + Dashboard', phase: 2, start: 3, dur: 1 },
+  { name: 'S5 · Pagamentos + Seminovos', phase: 2, start: 4, dur: 1 },
+  { name: 'S6 · 5 Fluxos + Release 2', phase: 2, start: 5, dur: 1, ms: '🚀 R2' },
+  { name: 'S7 · Holmes (Aprovações)', phase: 3, start: 6, dur: 1 },
+  { name: 'S8 · IHS + Sigma', phase: 3, start: 7, dur: 1 },
+  { name: 'S9 · Dashboard Gerencial + R3', phase: 3, start: 8, dur: 1, ms: '🚀 R3' },
+  { name: 'S10 · Multi-filial', phase: 4, start: 9, dur: 1 },
+  { name: 'S11 · Mobile + PWA', phase: 4, start: 10, dur: 1 },
+  { name: 'S12 · Go-Live', phase: 4, start: 11, dur: 1, ms: '🎯 Go-Live' }
+];
+
+function rmBuildGantt(mode) {
+  const c = document.getElementById('rm-gantt-container');
+  if (!c) return;
+  const sw = mode === 'otimista' ? 2 : 3;
+  const totalWeeks = 12 * sw;
+  const colors = { 1: 'var(--red)', 2: 'var(--blue)', 3: '#7c3aed', 4: 'var(--green)' };
+  const bgColors = { 1: 'var(--red-light)', 2: 'var(--blue-bg)', 3: '#f5f3ff', 4: 'var(--green-bg)' };
+
+  let html = '<table class="tbl" style="font-size:11px;white-space:nowrap"><thead><tr><th style="min-width:200px;text-align:left">Sprint</th>';
+  for (let w = 1; w <= totalWeeks; w++) {
+    html += `<th style="min-width:22px;text-align:center;padding:4px 2px;font-size:9px;color:var(--text-muted)">${w}</th>`;
+  }
+  html += '</tr></thead><tbody>';
+
+  rmGanttRows.forEach(r => {
+    const barStart = r.start * sw;
+    const barDur = r.dur * sw;
+    html += `<tr><td style="text-align:left;padding:6px 8px;font-weight:500;color:${colors[r.phase]}">${r.name}</td>`;
+    for (let w = 0; w < totalWeeks; w++) {
+      if (w >= barStart && w < barStart + barDur) {
+        const isFirst = w === barStart;
+        const isLast = w === barStart + barDur - 1;
+        const radius = `${isFirst ? '4px' : '0'} ${isLast ? '4px' : '0'} ${isLast ? '4px' : '0'} ${isFirst ? '4px' : '0'}`;
+        html += `<td style="padding:4px 1px"><div style="background:${colors[r.phase]};height:18px;border-radius:${radius};position:relative">`;
+        if (r.ms && isLast) {
+          html += `<span style="position:absolute;right:-4px;top:-8px;font-size:9px;white-space:nowrap;font-weight:700">${r.ms}</span>`;
+        }
+        html += '</div></td>';
+      } else {
+        html += '<td style="padding:4px 1px"><div style="height:18px"></div></td>';
+      }
+    }
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  c.innerHTML = html;
+}
+
+// Init roadmap Gantt on load
+document.addEventListener('DOMContentLoaded', function() {
+  rmBuildGantt('otimista');
+  // Collapse all sprint bodies by default
+  document.querySelectorAll('.rm-sprint-body').forEach(b => { b.style.display = 'none'; });
+});
+</script>
+
+<!-- PDF export via print -->
+<style>
+@media print {
+  * { print-color-adjust:exact !important; -webkit-print-color-adjust:exact !important; }
+
+  /* Hide interactive chrome */
+  .nav, .export-btn, .bpmn-tabs, .stat-filters button, .note,
+  #save-status, [onclick*="_exportJSON"], [onclick*="_resetAll"],
+  label:has(input[type="file"]), .quad-btn { display:none !important; }
+
+  /* Reset layout */
+  body { background:#fff !important; margin:0 !important; }
+  .header { position:static !important; border-bottom:2px solid #E31B23 !important; margin-bottom:0 !important; padding-bottom:8px !important; }
+  .content { max-width:100% !important; padding:0 12px !important; }
+  .footer { display:none !important; }
+
+  /* ── Kill animation so sections don't ghost ── */
+  .section, .section.active {
+    display:block !important;
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+    margin-bottom:0 !important;
+  }
+
+  /* ── Each section starts on its own page ── */
+  .section { break-before:page !important; page-break-before:always !important; }
+  /* First section: no break before (avoids leading blank page) */
+  .section:first-of-type { break-before:auto !important; page-break-before:auto !important; }
+
+  /* Expand all collapsed content */
+  .collapsible-body { display:block !important; max-height:none !important; overflow:visible !important; }
+
+  /* ── Show ALL sub-panels ── */
+  .ra-panel { display:block !important; margin-bottom:20px !important; }
+  .ra-tabs { display:none !important; }
+  .rm-panel { display:block !important; margin-bottom:20px !important; }
+  .rm-tabs { display:none !important; }
+  .rm-sprint-body { display:block !important; }
+  .bpmn-diagram { display:block !important; margin-bottom:16px !important; }
+
+  /* ── Tables ── */
+  table { page-break-inside:avoid; }
+  .tbl-wrap { overflow:visible !important; }
+
+  /* ── Flip cards: show front only ── */
+  .flip-card-inner { transform:none !important; }
+  .flip-back { display:none !important; }
+
+  /* Section titles as report headers */
+  .section > .section-title:first-child {
+    font-size:18px !important; font-weight:700 !important; color:#010030 !important;
+    border-bottom:2px solid #E31B23 !important; padding-bottom:8px !important;
+    margin-bottom:16px !important; break-after:avoid !important; page-break-after:avoid !important;
+  }
+
+  /* Don't break these */
+  .req-section, .sys-card, .rm-sprint, .ra-system-block { page-break-inside:avoid; }
+
+  /* Aderência: hide entire section in print */
+  #aderência { display:none !important; }
+
+  @page { margin:15mm 12mm 15mm 12mm; }
+}
+</style>
+<script>
+function exportPDF() {
+  var restore = [];
+
+  // 1. Show ALL sections
+  document.querySelectorAll('.section').forEach(function(s) {
+    if (!s.classList.contains('active')) {
+      s.classList.add('active');
+      restore.push(function() { s.classList.remove('active'); });
+    }
+  });
+
+  // 2. Expand all collapsed bodies
+  document.querySelectorAll('.collapsible-body').forEach(function(el) {
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || el.style.display === 'none') {
+      var prev = el.style.display;
+      el.style.display = 'block';
+      el.style.maxHeight = 'none';
+      restore.push(function() { el.style.display = prev; el.style.maxHeight = ''; });
+    }
+  });
+
+  // 3. Show all RA panels
+  document.querySelectorAll('.ra-panel').forEach(function(p) {
+    if (!p.classList.contains('active')) {
+      p.classList.add('active');
+      restore.push(function() { p.classList.remove('active'); });
+    }
+  });
+
+  // 4. Show all RM panels
+  document.querySelectorAll('.rm-panel').forEach(function(p) {
+    if (!p.classList.contains('active')) {
+      p.classList.add('active');
+      restore.push(function() { p.classList.remove('active'); });
+    }
+  });
+
+  // 5. Show all sprint bodies
+  document.querySelectorAll('.rm-sprint-body').forEach(function(el) {
+    if (el.style.display === 'none') {
+      el.style.display = 'block';
+      restore.push(function() { el.style.display = 'none'; });
+    }
+  });
+
+  // 6. Show all BPMN diagrams
+  document.querySelectorAll('.bpmn-diagram').forEach(function(el) {
+    if (!el.classList.contains('active')) {
+      el.classList.add('active');
+      restore.push(function() { el.classList.remove('active'); });
+    }
+  });
+
+  // 7. Build both Gantt views so they render in print
+  if (typeof rmBuildGantt === 'function') {
+    rmBuildGantt('otimista');
+    rmBuildGantt('conservador');
+  }
+
+  // Print after DOM settles
+  setTimeout(function() {
+    window.print();
+    setTimeout(function() {
+      restore.forEach(function(fn) { fn(); });
+    }, 500);
+  }, 400);
+}
+</script>
+
+</body>
+</html>
